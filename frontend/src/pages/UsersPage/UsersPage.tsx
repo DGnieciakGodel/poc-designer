@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { userService, type User, type CreateUserRequest } from '../api/userService'
+import { userService, type User, type CreateUserRequest } from '../../api/userService'
 import './UsersPage.css'
 
 export function UsersPage() {
