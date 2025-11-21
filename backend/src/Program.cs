@@ -1,10 +1,18 @@
 using AttendanceReport.Backend.Endpoints;
+using AttendanceReport.Backend.Infrastructure.Data;
 using AttendanceReport.Backend.Shared;
 using FluentValidation;
 using MediatR;
+using Microsoft.EntityFrameworkCore;
 
 
 var builder = WebApplication.CreateBuilder(args);
+
+// Configure Entity Framework Core with SQLite
+var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
+builder.Services.AddDbContext<AppDbContext>(options =>
+    options.UseSqlite(connectionString)
+);
 
 // Register MediatR with all handlers and validators
 builder.Services.AddMediatR(config =>
@@ -44,6 +52,12 @@ builder.Services.AddTransient(typeof(IPipelineBehavior<,>), typeof(ValidationBeh
 
 var app = builder.Build();
 
+// Apply database migrations on startup
+using (var scope = app.Services.CreateScope())
+{
+    var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+    dbContext.Database.Migrate();
+}
 
 // Enable CORS for frontend
 app.UseCors("FrontendCorsPolicy");

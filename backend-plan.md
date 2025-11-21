@@ -10,14 +10,14 @@ Backend for PoC Designer application - a fullstack web app for creating proof-of
 ## Phase 1: Core Data Infrastructure
 
 ### 1.1 Database Setup (Entity Framework Core + SQLite)
-- [ ] Add `Microsoft.EntityFrameworkCore` NuGet packages (SQLite provider)
-- [ ] Create `Infrastructure/Data/AppDbContext.cs` with:
+- [x] Add `Microsoft.EntityFrameworkCore` NuGet packages (SQLite provider)
+- [x] Create `Infrastructure/Data/AppDbContext.cs` with:
   - Users DbSet
   - PoCs DbSet
   - Migrations support
-- [ ] Add connection string to `appsettings.Development.json`
-- [ ] Create initial migration: `Migration_InitialCreate`
-- [ ] Update `Program.cs` to register DbContext and run migrations on startup
+- [x] Add connection string to `appsettings.Development.json`
+- [x] Create initial migration: `Migration_InitialCreate`
+- [x] Update `Program.cs` to register DbContext and run migrations on startup
 
 **Dependencies**: 
 - EntityFrameworkCore (>= 10.0)
@@ -26,7 +26,7 @@ Backend for PoC Designer application - a fullstack web app for creating proof-of
 ### 1.2 Domain Models
 Create domain models in `Infrastructure/Data/Models/`:
 
-- [ ] **User Model**
+- [x] **User Model**
   ```
   - Id (int, PK)
   - Username (string, unique)
@@ -37,7 +37,7 @@ Create domain models in `Infrastructure/Data/Models/`:
   - PoCs (ICollection<PoC>)
   ```
 
-- [ ] **PoC Model**
+- [x] **PoC Model**
   ```
   - Id (int, PK)
   - UserId (int, FK)
@@ -49,7 +49,7 @@ Create domain models in `Infrastructure/Data/Models/`:
   - User (User navigation)
   ```
 
-- [ ] **DbContext Configuration**
+- [x] **DbContext Configuration**
   - Foreign key relationships
   - Unique constraints (Username)
   - Default values for timestamps
@@ -57,13 +57,13 @@ Create domain models in `Infrastructure/Data/Models/`:
 ### 1.3 DTOs Layer
 Create DTOs in `Features/` for each feature:
 
-- [ ] **User DTOs**
+- [x] **User DTOs**
   - `CreateUserDto` (Username, Email, Password)
   - `UserResponseDto` (Id, Username, Email, CreatedAt)
   - `LoginRequestDto` (Username, Password)
   - `LoginResponseDto` (Token, User info)
 
-- [ ] **PoC DTOs**
+- [x] **PoC DTOs**
   - `CreatePoCDto` (Title, Description, Content)
   - `UpdatePoCDto` (Title, Description, Content)
   - `PoCResponseDto` (Id, Title, Description, CreatedAt, UpdatedAt)
