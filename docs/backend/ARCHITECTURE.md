@@ -57,71 +57,32 @@ This keeps `Program.cs` focused on service registration and startup logic, while
 
 ## Available Endpoints
 
-### Get All Users
+### Register User
 ```http
-GET /api/users
-```
-**Response** (200 OK):
-```json
-{
-  "users": [
-    {
-      "id": 1,
-      "name": "John Doe",
-      "email": "john@example.com"
-    },
-    {
-      "id": 2,
-      "name": "Jane Smith",
-      "email": "jane@example.com"
-    }
-  ]
-}
-```
-
-### Get User by ID
-```http
-GET /api/users/{id}
-```
-**Validation**: ID must be greater than 0
-
-**Response** (200 OK):
-```json
-{
-  "id": 1,
-  "name": "John Doe",
-  "email": "john@example.com"
-}
-```
-
-**Response** (404 Not Found):
-```json
-{
-  "message": "User with ID X not found."
-}
-```
-
-### Create User
-```http
-POST /api/users
+POST /api/auth/register
 Content-Type: application/json
 
 {
-  "name": "John Doe",
-  "email": "john@example.com"
+  "username": "john_doe",
+  "email": "john@example.com",
+  "password": "SecurePassword123!",
+  "confirmPassword": "SecurePassword123!"
 }
 ```
 
 **Validation Rules**:
-- `Name`: Required, minimum 2 characters
+- `Username`: Required, 3-50 characters, must be unique
 - `Email`: Required, valid email format
+- `Password`: Required, minimum 8 characters, must contain uppercase, lowercase, numbers, and special characters
+- `ConfirmPassword`: Must match Password
 
 **Response** (201 Created):
 ```json
 {
-  "id": 3,
-  "name": "John Doe",
-  "email": "john@example.com"
+  "id": 1,
+  "username": "john_doe",
+  "email": "john@example.com",
+  "createdAt": "2025-11-21T10:00:00Z"
 }
 ```
 
@@ -131,90 +92,162 @@ Content-Type: application/json
   "type": "https://tools.ietf.org/html/rfc7231#section-6.5.1",
   "title": "One or more validation errors occurred.",
   "status": 400,
+  "detail": "Please check the errors property for details.",
   "errors": {
-    "Name": [
-      "Name is required."
-    ],
-    "Email": [
-      "Email must be a valid email address."
-    ]
+    "Username": ["Username must be between 3 and 50 characters."],
+    "Email": ["Email must be a valid email address."],
+    "Password": ["Password must contain uppercase, lowercase, numbers, and special characters."]
   }
+}
+```
+
+### Login
+```http
+POST /api/auth/login
+Content-Type: application/json
+
+{
+  "username": "john_doe",
+  "password": "SecurePassword123!"
+}
+```
+
+**Response** (200 OK):
+```json
+{
+  "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
+  "userId": 1,
+  "username": "john_doe",
+  "expiresIn": 3600
+}
+```
+
+**Response** (401 Unauthorized):
+```json
+{
+  "type": "https://tools.ietf.org/html/rfc7235#section-3.1",
+  "title": "Unauthorized",
+  "status": 401,
+  "detail": "Invalid username or password."
+}
+```
+
+### Get Current User
+```http
+GET /api/auth/me
+Authorization: Bearer <jwt_token>
+```
+
+**Response** (200 OK):
+```json
+{
+  "id": 1,
+  "username": "john_doe",
+  "email": "john@example.com",
+  "createdAt": "2025-11-21T10:00:00Z"
+}
+```
+
+**Response** (401 Unauthorized):
+```json
+{
+  "type": "https://tools.ietf.org/html/rfc7235#section-3.1",
+  "title": "Unauthorized",
+  "status": 401,
+  "detail": "Authorization token is missing or invalid."
+}
+```
+
+**Response** (404 Not Found):
+```json
+{
+  "type": "https://tools.ietf.org/html/rfc7231#section-6.5.4",
+  "title": "Not Found",
+  "status": 404,
+  "detail": "User not found."
 }
 ```
 
 ## Adding New Features
 
-### Example: Add a new query `GetUsersByName`
+### Example: Add a new command `LogoutUser`
 
 1. **Create feature directory**:
    ```
-   backend/Features/Users/GetUsersByName/
+   backend/Features/Auth/Logout/
    ```
 
-2. **Create Query** (`GetUsersByNameQuery.cs`):
+2. **Create Command** (`LogoutCommand.cs`):
    ```csharp
    using MediatR;
 
-   namespace AttendanceReport.Backend.Features.Users.GetUsersByName;
+   namespace AttendanceReport.Backend.Features.Auth.Logout;
 
-   public sealed record GetUsersByNameQuery(string Name) : IRequest<GetUsersByNameQueryResponse>;
+   public sealed record LogoutCommand(int UserId) : IRequest<Result<LogoutCommandResponse>>;
    ```
 
-3. **Create Response** (`GetUsersByNameQueryResponse.cs`):
+3. **Create Response** (`LogoutCommandResponse.cs`):
    ```csharp
-   namespace AttendanceReport.Backend.Features.Users.GetUsersByName;
+   namespace AttendanceReport.Backend.Features.Auth.Logout;
 
-   public sealed record GetUsersByNameQueryResponse(IEnumerable<UserDto> Users);
-   public sealed record UserDto(int Id, string Name, string Email);
+   public sealed record LogoutCommandResponse(string Message);
    ```
 
-4. **Create Handler** (`GetUsersByNameQueryHandler.cs`):
+4. **Create Handler** (`LogoutCommandHandler.cs`):
    ```csharp
    using MediatR;
    using AttendanceReport.Backend.Shared;
 
-   namespace AttendanceReport.Backend.Features.Users.GetUsersByName;
+   namespace AttendanceReport.Backend.Features.Auth.Logout;
 
-   public sealed class GetUsersByNameQueryHandler : IRequestHandler<GetUsersByNameQuery, GetUsersByNameQueryResponse>
+   public sealed class LogoutCommandHandler : IRequestHandler<LogoutCommand, Result<LogoutCommandResponse>>
    {
-       public Task<GetUsersByNameQueryResponse> Handle(GetUsersByNameQuery request, CancellationToken cancellationToken)
+       public Task<Result<LogoutCommandResponse>> Handle(LogoutCommand request, CancellationToken cancellationToken)
        {
-           var users = InMemoryData.Users
-               .Where(u => u.Name.Contains(request.Name, StringComparison.OrdinalIgnoreCase))
-               .Select(u => new UserDto(u.Id, u.Name, u.Email))
-               .ToList();
-
-           return Task.FromResult(new GetUsersByNameQueryResponse(users));
+           // In a real scenario, you might invalidate tokens in a blacklist
+           var response = new LogoutCommandResponse("Successfully logged out.");
+           return Task.FromResult(Result<LogoutCommandResponse>.Ok(response));
        }
    }
    ```
 
-5. **Create Validator** (`GetUsersByNameQueryValidator.cs`):
+5. **Create Validator** (`LogoutCommandValidator.cs`):
    ```csharp
    using FluentValidation;
 
-   namespace AttendanceReport.Backend.Features.Users.GetUsersByName;
+   namespace AttendanceReport.Backend.Features.Auth.Logout;
 
-   public sealed class GetUsersByNameQueryValidator : AbstractValidator<GetUsersByNameQuery>
+   public sealed class LogoutCommandValidator : AbstractValidator<LogoutCommand>
    {
-       public GetUsersByNameQueryValidator()
+       public LogoutCommandValidator()
        {
-           RuleFor(q => q.Name)
-               .NotEmpty()
-               .WithMessage("Name is required.");
+           RuleFor(c => c.UserId)
+               .GreaterThan(0)
+               .WithMessage("User ID must be valid.");
        }
    }
    ```
 
-6. **Add endpoint** in a new or existing endpoints extension (e.g., `UserEndpoints.cs` in `Endpoints/`):
+6. **Add endpoint** in `AuthEndpoints.cs` (in `Endpoints/`):
    ```csharp
-   usersGroup.MapGet("/search", GetUsersByName)
-     .WithName("GetUsersByName")
-     .Produces<GetUsersByNameQueryResponse>();
+   group.MapPost("/logout", Logout)
+       .WithName("Logout")
+       .Produces<LogoutCommandResponse>(StatusCodes.Status200OK)
+       .Produces<ProblemDetails>(StatusCodes.Status401Unauthorized)
+       .RequireAuthorization()
+       .WithSummary("Logout the current user");
 
-   private static async Task<GetUsersByNameQueryResponse> GetUsersByName(string name, IMediator mediator)
+   private static async Task<IResult> Logout(HttpContext httpContext, IMediator mediator)
    {
-     return await mediator.Send(new GetUsersByNameQuery(name));
+       var userIdClaim = httpContext.User.FindFirst("sub") 
+           ?? httpContext.User.FindFirst("userId")
+           ?? httpContext.User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier);
+
+       if (userIdClaim is null || !int.TryParse(userIdClaim.Value, out var userId))
+           return Results.Unauthorized();
+
+       var result = await mediator.Send(new LogoutCommand(userId));
+       return result.IsSuccess ? Results.Ok(result.Data) : Results.BadRequest(result.ToProblemDetails());
    }
    ```
 

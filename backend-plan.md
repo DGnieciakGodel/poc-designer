@@ -76,49 +76,49 @@ Create DTOs in `Features/` for each feature:
 ### 2.1 User Authentication Service
 Create `Infrastructure/Services/AuthenticationService.cs`:
 
-- [ ] Password hashing/verification (PBKDF2 algorithm via `System.Security.Cryptography`)
+- [x] Password hashing/verification (PBKDF2 algorithm via `System.Security.Cryptography`)
   - Hash function: SHA256
   - Iterations: 10,000
   - Salt: 16 bytes (128 bits)
   - Derived key: 32 bytes (256 bits)
   - Format: `{iterations}${salt}${hash}` for storage
-- [ ] JWT token generation and validation
-- [ ] User registration logic
-- [ ] User login logic
+- [x] JWT token generation and validation
+- [x] User registration logic
+- [x] User login logic
 
 **Dependencies**:
 - System.Security.Cryptography (built-in .NET)
 - System.IdentityModel.Tokens.Jwt (JWT)
 
 ### 2.2 JWT Configuration
-- [ ] Add JWT settings to `appsettings.json`:
+- [x] Add JWT settings to `appsettings.json`:
   - SecretKey
   - Issuer
   - Audience
   - ExpirationMinutes
-- [ ] Update `Program.cs` to register authentication/authorization:
+- [x] Update `Program.cs` to register authentication/authorization:
   - Add JWT bearer scheme
   - Add authorization policies
-- [ ] Create middleware/extension for extracting user from token
+- [x] Create middleware/extension for extracting user from token
 
 ### 2.3 User Management Features
 Create vertical slices under `Features/Auth/`:
 
-- [ ] **Register User**
+- [x] **Register User**
   - `RegisterUserCommand` (Username, Email, Password, ConfirmPassword)
   - `RegisterUserCommandHandler`
   - `RegisterUserCommandValidator` (unique username, password strength, email format)
   - `RegisterUserCommandResponse` (UserId, Username, Email)
   - Endpoint: `POST /api/auth/register`
 
-- [ ] **Login**
+- [x] **Login**
   - `LoginCommand` (Username, Password)
   - `LoginCommandHandler`
   - `LoginCommandValidator`
   - `LoginCommandResponse` (Token, UserId, Username, ExpiresIn)
   - Endpoint: `POST /api/auth/login`
 
-- [ ] **Get Current User** (requires auth)
+- [x] **Get Current User** (requires auth)
   - `GetCurrentUserQuery`
   - `GetCurrentUserQueryHandler`
   - `GetCurrentUserQueryResponse`

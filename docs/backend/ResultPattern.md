@@ -22,41 +22,83 @@ This backend uses the Result pattern to standardize API responses and error hand
 
 ## Handler Example
 ```csharp
-public sealed class GetUserByIdQueryHandler : IRequestHandler<GetUserByIdQuery, Result<GetUserByIdQueryResponse>>
+public sealed class LoginCommandHandler : IRequestHandler<LoginCommand, Result<LoginCommandResponse>>
 {
-    public Task<Result<GetUserByIdQueryResponse>> Handle(GetUserByIdQuery request, CancellationToken cancellationToken)
+    private readonly IAuthenticationService _authService;
+
+    public LoginCommandHandler(IAuthenticationService authService)
     {
-        var user = InMemoryData.Users.FirstOrDefault(u => u.Id == request.Id);
+        _authService = authService;
+    }
+
+    public async Task<Result<LoginCommandResponse>> Handle(LoginCommand request, CancellationToken cancellationToken)
+    {
+        var user = await _authService.AuthenticateAsync(request.Username, request.Password);
         if (user is null)
-            return Task.FromResult(Result<GetUserByIdQueryResponse>.NotFound($"User with ID {request.Id} not found."));
-        var response = new GetUserByIdQueryResponse(user.Id, user.Name, user.Email);
-        return Task.FromResult(Result<GetUserByIdQueryResponse>.Ok(response));
+            return Result<LoginCommandResponse>.FailureResult(401, "Unauthorized", "Invalid username or password.");
+        
+        var token = _authService.GenerateJwtToken(user.Id, user.Username);
+        var response = new LoginCommandResponse(token, user.Id, user.Username, 3600);
+        return Result<LoginCommandResponse>.Ok(response);
     }
 }
 ```
 
 ## Endpoint Example
 ```csharp
-private static async Task<IResult> GetUserById(int id, IMediator mediator)
+private static async Task<IResult> Login(LoginCommand command, IMediator mediator)
 {
-    var result = await mediator.Send(new GetUserByIdQuery(id));
-    return HandleResult(result, StatusCodes.Status200OK);
-}
+    var result = await mediator.Send(command);
 
-private static IResult HandleResult<T>(Result<T> result, int successStatusCode) where T : notnull
-{
-    return result switch
+    if (result.IsSuccess)
     {
-        Result<T>.Success success => Results.Ok(success.Data),
-        Result<T>.Failure failure => Results.Problem(
-            detail: failure.ProblemDetails.Detail,
-            title: failure.ProblemDetails.Title,
-            statusCode: failure.ProblemDetails.Status,
-            type: failure.ProblemDetails.Type,
-            extensions: failure.ProblemDetails.Extensions
-        ),
-        _ => Results.Problem("An unexpected error occurred.", statusCode: 500)
-    };
+        return Results.Ok(result.Data);
+    }
+
+    if (result.StatusCode == 401)
+    {
+        return Results.Unauthorized();
+    }
+
+    return Results.BadRequest(result.ToProblemDetails());
+}
+```
+
+## Error Response Examples
+
+### Validation Error Response
+```json
+{
+  "type": "https://tools.ietf.org/html/rfc7231#section-6.5.1",
+  "title": "One or more validation errors occurred.",
+  "status": 400,
+  "detail": "Please check the errors property for details.",
+  "extensions": {
+    "errors": {
+      "Username": ["Username is required."],
+      "Password": ["Password must be at least 8 characters long."]
+    }
+  }
+}
+```
+
+### Not Found Response
+```json
+{
+  "type": "https://tools.ietf.org/html/rfc7231#section-6.5.4",
+  "title": "Not Found",
+  "status": 404,
+  "detail": "User not found."
+}
+```
+
+### Unauthorized Response
+```json
+{
+  "type": "https://tools.ietf.org/html/rfc7235#section-3.1",
+  "title": "Unauthorized",
+  "status": 401,
+  "detail": "Invalid username or password."
 }
 ```
 
