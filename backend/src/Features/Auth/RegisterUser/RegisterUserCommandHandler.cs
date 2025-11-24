@@ -14,14 +14,16 @@ public sealed class RegisterUserCommandHandler : IRequestHandler<RegisterUserCom
 {
     private readonly AppDbContext _dbContext;
     private readonly IAuthenticationService _authService;
+    private readonly TimeProvider _timeProvider;
 
     /// <summary>
     /// Initializes a new instance of the RegisterUserCommandHandler.
     /// </summary>
-    public RegisterUserCommandHandler(AppDbContext dbContext, IAuthenticationService authService)
+    public RegisterUserCommandHandler(AppDbContext dbContext, IAuthenticationService authService, TimeProvider timeProvider)
     {
         _dbContext = dbContext;
         _authService = authService;
+        _timeProvider = timeProvider;
     }
 
     /// <summary>
@@ -46,13 +48,14 @@ public sealed class RegisterUserCommandHandler : IRequestHandler<RegisterUserCom
         var passwordHash = _authService.HashPassword(request.Password);
 
         // Create new user
+        var now = _timeProvider.GetUtcNow().DateTime;
         var newUser = new User
         {
             Username = request.Username,
             Email = request.Email,
             PasswordHash = passwordHash,
-            CreatedAt = DateTime.UtcNow,
-            UpdatedAt = DateTime.UtcNow
+            CreatedAt = now,
+            UpdatedAt = now
         };
 
         _dbContext.Users.Add(newUser);

@@ -47,6 +47,9 @@ builder.Services.AddCors(options =>
     });
 });
 
+// Register TimeProvider singleton for consistent time handling
+builder.Services.AddSingleton(TimeProvider.System);
+
 // Register FluentValidation validators
 builder.Services.AddValidatorsFromAssembly(typeof(Program).Assembly);
 
@@ -170,5 +173,6 @@ app.UseAuthorization();
 
 // Map all endpoints
 app.MapAuthEndpoints();
+app.MapPoCEndpoints();
 
 app.Run();

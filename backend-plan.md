@@ -137,7 +137,7 @@ Create vertical slices under `Features/Auth/`:
 ### 3.1 PoC CRUD Operations
 Create vertical slices under `Features/PoCs/`:
 
-- [ ] **Create PoC** (requires auth)
+- [x] **Create PoC** (requires auth)
   - `CreatePoCCommand` (UserId, Title, Description, Content)
   - `CreatePoCCommandHandler`
   - `CreatePoCCommandValidator` (Title required, Content valid JSON)
@@ -145,7 +145,7 @@ Create vertical slices under `Features/PoCs/`:
   - Endpoint: `POST /api/pocs`
   - Auto-populate CreatedAt/UpdatedAt, associate with authenticated user
 
-- [ ] **Get PoC by ID** (requires auth, ownership check)
+- [x] **Get PoC by ID** (requires auth, ownership check)
   - `GetPoCByIdQuery` (PoCId)
   - `GetPoCByIdQueryHandler`
   - `GetPoCByIdQueryValidator`
@@ -153,7 +153,7 @@ Create vertical slices under `Features/PoCs/`:
   - Endpoint: `GET /api/pocs/{id}`
   - Only return if owned by current user
 
-- [ ] **List User's PoCs** (requires auth, paginated)
+- [x] **List User's PoCs** (requires auth, paginated)
   - `GetUserPoCsQuery` (UserId, PageNumber=1, PageSize=10)
   - `GetUserPoCsQueryHandler`
   - `GetUserPoCsQueryValidator`
@@ -162,7 +162,7 @@ Create vertical slices under `Features/PoCs/`:
   - Return only PoCs owned by authenticated user
   - Support sorting by CreatedAt (default: descending)
 
-- [ ] **Update PoC** (requires auth, ownership check)
+- [x] **Update PoC** (requires auth, ownership check)
   - `UpdatePoCCommand` (PoCId, UserId, Title, Description, Content)
   - `UpdatePoCCommandHandler`
   - `UpdatePoCCommandValidator`
@@ -171,7 +171,7 @@ Create vertical slices under `Features/PoCs/`:
   - Update UpdatedAt timestamp
   - Return 403 Forbidden if not owned by current user
 
-- [ ] **Delete PoC** (requires auth, ownership check)
+- [x] **Delete PoC** (requires auth, ownership check)
   - `DeletePoCCommand` (PoCId, UserId)
   - `DeletePoCCommandHandler`
   - `DeletePoCCommandValidator`
@@ -180,18 +180,18 @@ Create vertical slices under `Features/PoCs/`:
   - Return 403 Forbidden if not owned by current user
 
 ### 3.2 PoC Search & Filter
-- [ ] **Search PoCs**
+- [x] **Search PoCs**
   - `SearchPoCsQuery` (UserId, SearchTerm, PageNumber, PageSize)
   - `SearchPoCsQueryHandler` (search Title and Description)
   - `SearchPoCsQueryResponse` (List<PoCResponseDto>, TotalCount, PageNumber, PageSize)
-  - Endpoint: `GET /api/pocs/search?q=term&page=1&pageSize=10`
+  - Endpoint: `GET /api/pocs/search?q=term&pageNumber=1&pageSize=10`
 
 ### 3.3 PoC Duplication
-- [ ] **Duplicate PoC**
+- [x] **Duplicate PoC**
   - `DuplicatePoCCommand` (SourcePoCId, UserId, NewTitle=null)
   - `DuplicatePoCCommandHandler` (copy all fields, generate new timestamps)
   - `DuplicatePoCCommandValidator`
-  - `DuplicatePoCCommandResponse` (Id, Title, CreatedAt)
+  - `DuplicatePoCCommandResponse` (Id, Title, Description, CreatedAt)
   - Endpoint: `POST /api/pocs/{id}/duplicate`
   - Return 403 Forbidden if source not owned by current user
 
@@ -202,8 +202,8 @@ Create vertical slices under `Features/PoCs/`:
 ### 4.1 Endpoint Groups
 Create separate endpoint extension classes in `Endpoints/`:
 
-- [ ] **AuthEndpoints.cs** (Register, Login, GetCurrentUser)
-- [ ] **PoCEndpoints.cs** (CRUD, Search, Duplicate operations)
+- [x] **AuthEndpoints.cs** (Register, Login, GetCurrentUser)
+- [x] **PoCEndpoints.cs** (CRUD operations)
 
 Update `Program.cs`:
 ```csharp
@@ -212,7 +212,7 @@ app.MapPoCEndpoints();
 ```
 
 ### 4.2 Endpoint Response Handling
-- [ ] Update `EndpointHelpers.cs` to handle:
+- [x] Implement endpoint response handling:
   - 200 OK (Get operations)
   - 201 Created (Create operations) with Location header
   - 204 No Content (Delete operations)
@@ -223,130 +223,9 @@ app.MapPoCEndpoints();
   - 500 Internal Server Error
 
 ### 4.3 Authorization Middleware
-- [ ] Create authorization helper to extract UserId from JWT claims
-- [ ] Add `[Authorize]` equivalent for minimal APIs using extension methods
-- [ ] Implement ownership check helpers for PoC endpoints
-
----
-
-## Phase 5: Data Validation & Error Handling
-
-### 5.1 Validators
-Create validators for all commands/queries using FluentValidation:
-
-- [ ] **Authentication Validators**
-  - RegisterUserCommandValidator (Username 3-50 chars, strong password, valid email)
-  - LoginCommandValidator (Username/Password required)
-
-- [ ] **PoC Validators**
-  - CreatePoCCommandValidator (Title required 1-255 chars, Content valid JSON)
-  - UpdatePoCCommandValidator (same as Create)
-  - DeletePoCCommandValidator (PoCId > 0, UserId > 0)
-  - GetUserPoCsQueryValidator (PageNumber > 0, PageSize > 0 and <= 50)
-  - SearchPoCsQueryValidator (SearchTerm 1-100 chars, pagination)
-  - DuplicatePoCCommandValidator (SourcePoCId > 0, UserId > 0)
-
-### 5.2 Error Response Standardization
-- [ ] Ensure all errors follow RFC 7807 ProblemDetails format
-- [ ] Include validation error details in Extensions["errors"]
-- [ ] Provide meaningful, user-friendly error messages
-- [ ] Log all errors appropriately (future: integrate logging framework)
-
----
-
-## Phase 6: Configuration & Startup
-
-### 6.1 Update Program.cs
-- [ ] Register DbContext with DI
-- [ ] Configure Entity Framework Core
-- [ ] Add Database migration on startup
-- [ ] Configure JWT authentication
-- [ ] Add authorization policies if needed
-- [ ] Register all feature services
-
-### 6.2 appsettings Configuration
-- [ ] **appsettings.json** (production defaults)
-  ```json
-  {
-    "ConnectionStrings": {
-      "DefaultConnection": "Data Source=poc-designer.db"
-    },
-    "Jwt": {
-      "SecretKey": "your-production-secret-key",
-      "Issuer": "poc-designer",
-      "Audience": "poc-designer-client",
-      "ExpirationMinutes": 60
-    },
-    "Cors": {
-      "AllowedOrigins": ["https://your-frontend-domain.com"]
-    }
-  }
-  ```
-
-- [ ] **appsettings.Development.json** (development overrides)
-  ```json
-  {
-    "ConnectionStrings": {
-      "DefaultConnection": "Data Source=poc-designer-dev.db"
-    },
-    "Jwt": {
-      "SecretKey": "dev-secret-key-change-in-production",
-      "ExpirationMinutes": 1440
-    },
-    "Cors": {
-      "AllowedOrigins": ["http://localhost:5173"]
-    }
-  }
-  ```
-
-### 6.3 Logging & Diagnostics (Optional for MVP)
-- [ ] Configure logging (appsettings)
-- [ ] Add request/response logging middleware
-- [ ] Log all authentication attempts
-- [ ] Log database errors
-
----
-
-## Phase 7: Testing
-
-### 7.1 Unit Tests
-Create tests in `tests/backend.tests/`:
-
-- [ ] **Authentication Tests**
-  - RegisterUserCommandHandler (success, duplicate username, invalid email)
-  - LoginCommandHandler (success, invalid credentials)
-  - Password hashing/verification
-
-- [ ] **PoC CRUD Tests**
-  - CreatePoC (success, validation failures)
-  - GetPoC (success, not found, unauthorized)
-  - ListPoCs (pagination, filtering)
-  - UpdatePoC (success, not found, unauthorized)
-  - DeletePoC (success, not found, unauthorized)
-  - DuplicatePoC (success, not found, unauthorized)
-
-- [ ] **Validator Tests**
-  - All validators with valid/invalid inputs
-
-### 7.2 Integration Tests (Optional for MVP)
-- [ ] Full endpoint tests with DbContext
-- [ ] Auth flow (register → login → authenticated request)
-- [ ] PoC ownership enforcement
-
----
-
-## Phase 8: Deployment & Documentation
-
-### 8.1 Documentation
-- [ ] Update `docs/backend/ARCHITECTURE.md` with new structure
-- [ ] Create API documentation (endpoints, request/response examples)
-- [ ] Document authentication flow
-- [ ] Document ownership/authorization model
-- [ ] Database schema documentation
-
-### 8.2 Migration Strategy
-- [ ] Create migration from mocked User data (if needed)
-- [ ] Document database setup for new installations
+- [x] Create authorization helper to extract UserId from JWT claims
+- [x] Add `[Authorize]` equivalent for minimal APIs using extension methods
+- [x] Implement ownership check helpers for PoC endpoints
 
 ---
 
@@ -413,40 +292,3 @@ PoCs Table:
 | DELETE | `/pocs/{id}` | Yes | Delete PoC |
 | GET | `/pocs/search?q=...` | Yes | Search PoCs |
 | POST | `/pocs/{id}/duplicate` | Yes | Duplicate PoC |
-
----
-
-## Implementation Priority (Recommended Order)
-
-### Must Have (MVP)
-1. Database setup + migrations
-2. User registration & login
-3. PoC CRUD (Create, Read, Update, Delete)
-4. User authentication/authorization
-
-### Nice to Have (Phase 2)
-1. PoC search functionality
-2. PoC duplication
-3. Unit tests
-4. API documentation
-
-### Future (Phase 3+)
-1. Integration tests
-2. Logging framework
-3. Rate limiting
-4. Advanced filtering/sorting
-5. Export functionality
-6. Collaborative features
-
----
-
-## Success Criteria
-
-- [ ] All endpoints return proper HTTP status codes
-- [ ] JWT authentication required for PoC operations
-- [ ] Users can only access their own PoCs
-- [ ] Validation errors return RFC 7807 formatted responses
-- [ ] Database persists data across app restarts
-- [ ] 80%+ code coverage for critical business logic
-- [ ] API responses documented with examples
-- [ ] CORS configured for frontend communication
