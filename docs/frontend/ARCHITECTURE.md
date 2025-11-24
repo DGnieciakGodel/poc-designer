@@ -1,0 +1,602 @@
+# Frontend Architecture - React 19 + TypeScript + Vite
+
+## Overview
+
+This frontend is built using **React 19** with **TypeScript**, **Vite** as the build tool, and **TanStack Router** for file-based routing. The application follows modern React best practices with a component-based architecture, Context API for state management, and a modular CSS approach.
+
+## Technology Stack
+
+- **React 19.1.1**: Latest React with React Compiler enabled
+- **TypeScript 5.9**: Strict mode with verbatimModuleSyntax
+- **Vite 7**: Fast build tool with HMR and auto code-splitting
+- **TanStack Router 1.x**: Type-safe file-based routing
+- **Axios 1.13**: HTTP client for API communication
+- **ESLint 9**: Code linting with TypeScript and React rules
+- **CSS Modules**: Scoped styling with modular CSS files
+
+## Directory Structure
+
+```
+frontend/
+├── src/
+│   ├── api/                    # API service layer
+│   │   ├── axiosClient.ts      # Configured Axios instance with interceptors
+│   │   └── authService.ts      # Authentication API calls
+│   ├── components/             # Shared/common UI components
+│   │   ├── AuthLayout/         # Shared auth page layout
+│   │   │   ├── AuthLayout.tsx
+│   │   │   └── AuthLayout.css
+│   │   ├── ProtectedRoute/     # Route guard component
+│   │   │   └── ProtectedRoute.tsx
+│   │   └── Sidebar/            # Application sidebar navigation
+│   │       ├── Sidebar.tsx
+│   │       └── Sidebar.css
+│   ├── contexts/               # React Context providers
+│   │   └── AuthContext.tsx     # Authentication state management
+│   ├── pages/                  # Page components (route-level components)
+│   │   ├── AboutPage/
+│   │   │   ├── AboutPage.tsx
+│   │   │   └── AboutPage.css
+│   │   ├── LoginPage/
+│   │   │   ├── LoginPage.tsx
+│   │   │   └── components/     # Components specific to LoginPage
+│   │   │       └── LoginForm/
+│   │   │           ├── LoginForm.tsx
+│   │   │           └── LoginForm.css
+│   │   └── RegisterPage/
+│   │       ├── RegisterPage.tsx
+│   │       └── components/     # Components specific to RegisterPage
+│   │           └── RegisterForm/
+│   │               └── RegisterForm.tsx
+│   ├── routes/                 # TanStack Router file-based routes
+│   │   ├── __root.tsx          # Root layout with providers
+│   │   ├── index.tsx           # Home page route
+│   │   ├── login.tsx           # Login page route
+│   │   ├── register.tsx        # Register page route
+│   │   └── about.tsx           # About page route
+│   ├── assets/                 # Static assets (images, fonts, etc.)
+│   ├── index.css               # Global styles
+│   ├── main.tsx                # Application entry point
+│   ├── router.ts               # Router configuration
+│   └── routeTree.gen.ts        # Auto-generated route tree
+├── public/                     # Public static files
+├── docs/                       # Documentation
+├── .env                        # Environment variables
+├── package.json                # Dependencies and scripts
+├── tsconfig.json               # TypeScript configuration
+├── vite.config.ts              # Vite configuration
+└── eslint.config.js            # ESLint configuration
+```
+
+## Core Architecture Patterns
+
+### 1. Authentication & State Management
+
+**AuthContext** (`src/contexts/AuthContext.tsx`) provides global authentication state using React Context API:
+
+```typescript
+interface AuthContextType {
+  user: User | null
+  token: string | null
+  isAuthenticated: boolean
+  isLoading: boolean
+  login: (credentials: LoginRequest) => Promise<void>
+  register: (userData: RegisterRequest) => Promise<void>
+  logout: () => void
+  getCurrentUser: () => Promise<void>
+}
+```
+
+**Key Features:**
+- JWT token persistence in localStorage
+- Auto-fetch user data on mount if token exists
+- Auto-login after successful registration
+- Centralized authentication state accessible via `useAuth()` hook
+
+**Usage:**
+```typescript
+const { user, isAuthenticated, login, logout } = useAuth()
+```
+
+### 2. API Service Layer
+
+**Axios Client** (`src/api/axiosClient.ts`) with interceptors:
+
+**Request Interceptor:**
+- Automatically attaches JWT token to all requests
+- Adds `Authorization: Bearer <token>` header
+
+**Response Interceptor:**
+- Handles 401 Unauthorized errors
+- Clears token and redirects to login on auth failure
+- Centralizes error handling
+
+**Service Structure:**
+```typescript
+export const authService = {
+  register: async (userData: RegisterRequest): Promise<User>
+  login: async (credentials: LoginRequest): Promise<AuthResponse>
+  getCurrentUser: async (): Promise<User>
+  logout: (): void
+}
+```
+
+### 3. Routing & Navigation
+
+**TanStack Router** with file-based routing:
+
+```
+/                    → index.tsx (protected, redirects to login if not authenticated)
+/login               → login.tsx (public, redirects to home if authenticated)
+/register            → register.tsx (public, redirects to home if authenticated)
+/about               → about.tsx (public)
+```
+
+**Route Protection:**
+```typescript
+// In index.tsx
+if (!isAuthenticated) {
+  return <Navigate to="/login" />
+}
+```
+
+**Root Layout:**
+```typescript
+// __root.tsx wraps entire app
+<AuthProvider>
+  <div className="app-layout">
+    <Sidebar />
+    <main className="main-content">
+      <Outlet />
+    </main>
+  </div>
+</AuthProvider>
+```
+
+### 4. Component Organization
+
+**Component Location Strategy:**
+- **Shared Components** (`src/components/`): Reusable components used across multiple pages (Sidebar, ProtectedRoute, AuthLayout)
+- **Page-Specific Components** (`src/pages/[PageName]/components/`): Components used only by a specific page (LoginForm, RegisterForm)
+- **Pages** (`src/pages/[PageName]/`): Route-level page components that compose smaller components
+
+**Atomic Design Principles:**
+- **Atoms**: Basic UI elements (buttons, inputs - to be added in Phase 2)
+- **Molecules**: Composite components (LoginForm, RegisterForm)
+- **Organisms**: Complex components (Sidebar, AuthLayout)
+- **Pages**: Route-level components (IndexPage, LoginPage)
+
+**Component Structure:**
+```typescript
+// Example: LoginForm component
+export function LoginForm() {
+  const [state, setState] = useState()
+  const { login } = useAuth()
+  const navigate = useNavigate()
+
+  const handleSubmit = async (e: FormEvent) => {
+    // Validation
+    // API call via auth context
+    // Navigation on success
+    // Error handling
+  }
+
+  return <form>...</form>
+}
+```
+
+### 5. Styling Strategy
+
+**Modular CSS:**
+- Each component has its own CSS file
+- Scoped styles to prevent conflicts
+- Shared styles in `index.css`
+- CSS variables for theming
+
+**CSS Variables (Global):**
+```css
+:root {
+  --color-primary: #667eea;
+  --color-secondary: #764ba2;
+  --color-text: #1f2937;
+  --color-error: #ef4444;
+  --spacing-sm: 0.5rem;
+  --spacing-md: 1rem;
+  --spacing-lg: 2rem;
+}
+```
+
+## Authentication Flow
+
+### Registration Flow
+```
+1. User fills RegisterForm
+2. Client-side validation (username, email, password format)
+3. POST /api/auth/register
+4. On success, auto-login:
+   - POST /api/auth/login
+   - Store token in localStorage
+   - GET /api/auth/me
+   - Update AuthContext state
+5. Navigate to home page
+```
+
+### Login Flow
+```
+1. User fills LoginForm
+2. POST /api/auth/login
+3. Store token in localStorage
+4. GET /api/auth/me
+5. Update AuthContext state
+6. Navigate to home page (or intended destination)
+```
+
+### Protected Route Access
+```
+1. User navigates to protected route
+2. ProtectedRoute checks isAuthenticated
+3. If not authenticated → Navigate to /login
+4. If authenticated → Render children
+```
+
+### Token Refresh on Page Load
+```
+1. App mounts
+2. AuthContext checks localStorage for token
+3. If token exists:
+   - GET /api/auth/me
+   - Update user state
+4. If request fails (401):
+   - Clear token
+   - Set isAuthenticated = false
+5. Set isLoading = false
+```
+
+## Form Validation
+
+### Client-Side Validation Rules
+
+**RegisterForm:**
+- Username: 3-50 chars, alphanumeric + underscore only
+- Email: Valid email format
+- Password: Min 8 chars, must contain uppercase, lowercase, numbers
+- Confirm Password: Must match password
+
+**LoginForm:**
+- Username: Required
+- Password: Min 8 chars
+
+**Error Display:**
+- Inline error messages below each field
+- Error state styling (red border)
+- General error banner for server errors
+
+## Error Handling
+
+### HTTP Error Responses
+
+**401 Unauthorized:**
+- Axios interceptor clears token
+- Redirects to `/login`
+- Shows error message
+
+**400 Bad Request:**
+- Display validation errors inline
+- Map server errors to form fields
+- Show general error message
+
+**403 Forbidden:**
+- Show error message (insufficient permissions)
+
+**404 Not Found:**
+- Show error message (resource not found)
+
+**500 Internal Server Error:**
+- Show generic error message
+- Log error for debugging
+
+### Error Display Pattern
+```typescript
+try {
+  await authService.login(credentials)
+  navigate({ to: '/' })
+} catch (err: any) {
+  const errorDetail = err.response?.data?.detail || 'Login failed'
+  const serverErrors = err.response?.data?.errors
+  
+  if (serverErrors) {
+    // Map server validation errors to form fields
+    setErrors(mapServerErrors(serverErrors))
+  } else {
+    setError(errorDetail)
+  }
+}
+```
+
+## TypeScript Configuration
+
+**Strict Mode Enabled:**
+```json
+{
+  "compilerOptions": {
+    "strict": true,
+    "verbatimModuleSyntax": true,
+    "noUncheckedIndexedAccess": true,
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true
+  }
+}
+```
+
+**Import Patterns:**
+```typescript
+// Value imports
+import { useState, useEffect } from 'react'
+
+// Type-only imports
+import type { ReactNode, FormEvent } from 'react'
+import type { User, AuthResponse } from '../api/authService'
+```
+
+## Performance Optimizations
+
+### Code Splitting
+- Vite automatically splits code by routes
+- Lazy loading for heavy components (Puck editor - Phase 2)
+
+### React Compiler
+- Enabled via `babel-plugin-react-compiler`
+- Automatic optimization of component re-renders
+
+### Axios Interceptors
+- Centralized request/response handling
+- Reduces boilerplate in components
+
+## Development Workflow
+
+### Run Development Server
+```bash
+npm run dev
+# Server runs on http://localhost:5173
+```
+
+### Build for Production
+```bash
+npm run build
+# Output in dist/ directory
+```
+
+### Lint Code
+```bash
+npm run lint
+```
+
+### Preview Production Build
+```bash
+npm run preview
+```
+
+## Environment Variables
+
+**`.env` file:**
+```env
+VITE_API_BASE_URL=http://localhost:5241
+```
+
+**Access in code:**
+```typescript
+const apiUrl = import.meta.env.VITE_API_BASE_URL
+```
+
+## Adding New Features
+
+### Example: Add a new protected page
+
+1. **Create page component** (`src/pages/PoCsListPage/PoCsListPage.tsx`):
+```typescript
+import { Navigate } from '@tanstack/react-router'
+import { useAuth } from '../../contexts/AuthContext'
+import { PoCCard } from './components/PoCCard/PoCCard'
+
+export function PoCsListPage() {
+  const { isAuthenticated, isLoading } = useAuth()
+  const [pocs, setPocs] = useState([])
+
+  if (isLoading) return <div>Loading...</div>
+  if (!isAuthenticated) return <Navigate to="/login" />
+
+  useEffect(() => {
+    // Fetch PoCs
+  }, [])
+
+  return (
+    <div>
+      {pocs.map(poc => <PoCCard key={poc.id} poc={poc} />)}
+    </div>
+  )
+}
+```
+
+2. **Create page-specific component** (`src/pages/PoCsListPage/components/PoCCard/PoCCard.tsx`):
+```typescript
+interface PoCCardProps {
+  poc: PoC
+}
+
+export function PoCCard({ poc }: PoCCardProps) {
+  return <div className="poc-card">...</div>
+}
+```
+
+3. **Create route file** (`src/routes/pocs/index.tsx`):
+```typescript
+import { createFileRoute } from '@tanstack/react-router'
+import { PoCsListPage } from '../../pages/PoCsListPage/PoCsListPage'
+
+export const Route = createFileRoute('/pocs/')({
+  component: PoCsListPage,
+})
+```
+
+3. **Create API service** (`src/api/pocService.ts`):
+```typescript
+export const pocService = {
+  listUserPoCs: async (page: number, pageSize: number) => {
+    const response = await axiosClient.get('/api/pocs', {
+      params: { pageNumber: page, pageSize }
+    })
+    return response.data
+  }
+}
+```
+
+4. **Add navigation link** in `Sidebar.tsx`:
+```typescript
+<Link to="/pocs" className="nav-link">
+  <span className="nav-icon">📁</span>
+  <span className="nav-label">My PoCs</span>
+</Link>
+```
+
+## Testing Strategy (Future)
+
+### Unit Tests
+- Component rendering tests
+- Hook tests (useAuth, custom hooks)
+- Service layer tests (mocked axios)
+
+### Integration Tests
+- Authentication flow end-to-end
+- Form submission and validation
+- Navigation and routing
+
+### Tools (to be added)
+- Vitest for unit tests
+- React Testing Library for component tests
+- MSW (Mock Service Worker) for API mocking
+
+## Security Considerations
+
+### Current Implementation
+- JWT tokens stored in localStorage
+- Token attached to all API requests via interceptor
+- Auto-logout on 401 errors
+- Client-side validation for user inputs
+
+### Production Recommendations
+- Consider httpOnly cookies for token storage (prevents XSS)
+- Implement CSRF protection if using cookies
+- Add rate limiting on login attempts
+- Implement refresh token mechanism
+- Use Content Security Policy (CSP) headers
+
+## Browser Support
+
+- Chrome/Edge (latest 2 versions)
+- Firefox (latest 2 versions)
+- Safari (latest 2 versions)
+- Modern ES2015+ features required
+
+## Accessibility
+
+### Current Implementation
+- Semantic HTML elements
+- Proper `<label>` associations with inputs
+- `aria-label` for icons
+- Keyboard navigation support
+- Focus management
+
+### Future Improvements
+- Screen reader testing
+- ARIA live regions for dynamic content
+- Skip navigation links
+- Color contrast compliance (WCAG 2.1 AA)
+
+## Next Steps (Phase 2)
+
+### PoC Management Features
+- PoC list page with pagination
+- PoC detail/preview page
+- PoC editor with Puck integration
+- Search and filtering
+- CRUD operations for PoCs
+
+### UI Component Library
+- Button component (primary, secondary, danger variants)
+- Input component (with error states)
+- Modal component
+- Toast/notification system
+- Loading states and skeletons
+- Pagination component
+
+### State Management Enhancements
+- Consider Zustand or Redux Toolkit for complex state (if needed)
+- Implement optimistic updates
+- Add caching layer for API responses
+
+## Conventions & Best Practices
+
+### File Naming
+- Components: PascalCase (`LoginForm.tsx`)
+- Component directories: PascalCase matching component name (`LoginForm/`)
+- Utilities/hooks: camelCase (`useAuth.ts`)
+- CSS files: match component name (`LoginForm.css`)
+- Types/interfaces: PascalCase (`User`, `AuthResponse`)
+- Pages: PascalCase with "Page" suffix (`LoginPage.tsx`)
+- Page directories: PascalCase (`LoginPage/`)
+
+### Component Placement Rules
+- **Shared components** → `src/components/` (used by multiple pages)
+- **Page-specific components** → `src/pages/[PageName]/components/` (used by single page only)
+- This keeps pages self-contained and makes dependencies clear
+
+### Code Style
+- Use functional components with hooks
+- Prefer named exports for components
+- Use TypeScript interfaces for props
+- Destructure props in function parameters
+- Use early returns for loading/error states
+- Keep components focused and small (<200 lines)
+
+### Component Structure Pattern
+```typescript
+// 1. Imports
+import { useState } from 'react'
+import type { FormEvent } from 'react'
+import { useAuth } from '../../contexts/AuthContext'
+import './ComponentName.css'
+
+// 2. Types/Interfaces
+interface ComponentProps {
+  prop1: string
+  prop2?: number
+}
+
+// 3. Component
+export function ComponentName({ prop1, prop2 }: ComponentProps) {
+  // 4. Hooks
+  const [state, setState] = useState()
+  const { contextValue } = useAuth()
+
+  // 5. Effects
+  useEffect(() => {}, [])
+
+  // 6. Handlers
+  const handleSubmit = (e: FormEvent) => {}
+
+  // 7. Early returns
+  if (loading) return <div>Loading...</div>
+
+  // 8. Main render
+  return <div>...</div>
+}
+```
+
+## Notes
+
+- All components are functional with hooks (no class components)
+- React Compiler is enabled for automatic optimizations
+- ESLint enforces React hooks rules
+- All TypeScript errors must be resolved before committing
+- Vite HMR provides instant feedback during development
+- TanStack Router auto-generates type-safe route tree

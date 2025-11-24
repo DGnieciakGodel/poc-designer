@@ -20,17 +20,17 @@ Frontend for PoC Designer application - a React 19 + TypeScript + Vite applicati
 ### 1.1 Authentication Context & Hooks
 Create `src/contexts/AuthContext.tsx`:
 
-- [ ] **AuthContext** using React Context API
+- [x] **AuthContext** using React Context API
   - State: `user` (current user), `token` (JWT), `isAuthenticated` (boolean), `isLoading`
   - Methods: `login()`, `logout()`, `register()`, `getCurrentUser()`
   - Persist token to localStorage with encryption wrapper (optional)
   - Auto-refresh user on app mount if token exists
 
-- [ ] **useAuth() Hook**
+- [x] **useAuth() Hook**
   - Access authentication state throughout app
   - Throw error if used outside AuthProvider
 
-- [ ] **ProtectedRoute Component**
+- [x] **ProtectedRoute Component**
   - Redirect to login if not authenticated
   - Show loading state while verifying auth
   - Preserve intended route for post-login redirect
@@ -38,7 +38,7 @@ Create `src/contexts/AuthContext.tsx`:
 ### 1.2 Authentication UI Components
 Create components in `src/components/Auth/`:
 
-- [ ] **LoginForm.tsx**
+- [x] **LoginForm.tsx**
   - Form fields: Username, Password
   - Validation: username required, password min 8 chars
   - Loading state during submission
@@ -46,7 +46,7 @@ Create components in `src/components/Auth/`:
   - Link to register page
   - Success: navigate to PoCs list
 
-- [ ] **RegisterForm.tsx**
+- [x] **RegisterForm.tsx**
   - Form fields: Username, Email, Password, Confirm Password
   - Validation:
     - Username: 3-50 chars, alphanumeric/underscore only
@@ -58,7 +58,7 @@ Create components in `src/components/Auth/`:
   - Success: auto-login and navigate to PoCs list
   - Link to login page
 
-- [ ] **AuthLayout.tsx**
+- [x] **AuthLayout.tsx**
   - Centered layout for auth pages
   - Logo/branding
   - Responsive design
@@ -66,13 +66,13 @@ Create components in `src/components/Auth/`:
 ### 1.3 Auth Pages
 Create pages in `src/routes/`:
 
-- [ ] **login.tsx** (Login page)
+- [x] **login.tsx** (Login page)
   - Route: `/login`
   - Use LoginForm component
   - Redirect to `/` if already authenticated
   - Show "Don't have an account? Register" link
 
-- [ ] **register.tsx** (Registration page)
+- [x] **register.tsx** (Registration page)
   - Route: `/register`
   - Use RegisterForm component
   - Redirect to `/` if already authenticated
@@ -217,7 +217,7 @@ Create `src/components/Editor/SavePanel.tsx`:
 ### 4.1 Authentication Service
 Update `src/api/authService.ts`:
 
-- [ ] **AuthService**
+- [x] **AuthService**
   ```typescript
   - register(username, email, password): Promise<AuthResponse>
   - login(username, password): Promise<AuthResponse>
@@ -226,7 +226,7 @@ Update `src/api/authService.ts`:
   - refreshToken(): Promise<string>
   ```
 
-- [ ] **AuthResponse Interface**
+- [x] **AuthResponse Interface**
   ```typescript
   - token: string
   - userId: number
@@ -261,18 +261,18 @@ Create `src/api/pocService.ts`:
 ### 4.3 Axios Interceptors
 Update `src/api/axiosClient.ts`:
 
-- [ ] **Request Interceptor**
+- [x] **Request Interceptor**
   - Attach JWT token to all requests (Authorization: Bearer {token})
   - Add request ID header for tracing
 
-- [ ] **Response Interceptor**
+- [x] **Response Interceptor**
   - Handle 401 (Unauthorized): redirect to login, clear token
   - Handle 403 (Forbidden): show error toast
   - Handle 404 (Not Found): show error message
   - Handle 500 (Server Error): show generic error
   - Parse error messages from ProblemDetails response
 
-- [ ] **Token Management**
+- [x] **Token Management**
   - Retrieve token from localStorage
   - Update token on login
   - Clear token on logout
@@ -373,21 +373,21 @@ Create `src/hooks/`:
 ### 7.1 Route Structure
 Create route files in `src/routes/`:
 
-- [ ] **/__root.tsx** (layout, auth provider)
-- [ ] **/index.tsx** → redirect or PoCs list
-- [ ] **/login.tsx** (auth page)
-- [ ] **/register.tsx** (auth page)
+- [x] **/__root.tsx** (layout, auth provider)
+- [x] **/index.tsx** → redirect or PoCs list
+- [x] **/login.tsx** (auth page)
+- [x] **/register.tsx** (auth page)
 - [ ] **/pocs/index.tsx** (PoCs list page, protected)
 - [ ] **/pocs/new.tsx** (new PoC editor, protected)
 - [ ] **/pocs/$pocId/edit.tsx** (edit PoC, protected)
 - [ ] **/pocs/$pocId/view.tsx** (view PoC details, protected)
-- [ ] **/about.tsx** (about page)
+- [x] **/about.tsx** (about page, protected)
 - [ ] **/_not-found.tsx** (404 page)
 
 ### 7.2 Route Guards
 Create `src/utils/routeGuards.ts`:
 
-- [ ] **requireAuth()** - Redirect to login if not authenticated
+- [x] **requireAuth()** - Redirect to login if not authenticated (via ProtectedRoute)
 - [ ] **requireNotAuth()** - Redirect to PoCs if already authenticated
 - [ ] **checkPoCOwnership()** - Verify user owns the PoC (on detail/edit pages)
 
@@ -410,7 +410,7 @@ Update `src/components/Sidebar.tsx`:
 ### 8.1 Environment Variables
 Update `.env` files:
 
-- [ ] **.env** (shared)
+- [x] **.env** (shared)
   ```
   VITE_API_BASE_URL=http://localhost:5241
   VITE_APP_NAME=PoC Designer
