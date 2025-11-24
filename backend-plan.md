@@ -3,8 +3,6 @@
 ## Project Overview
 Backend for PoC Designer application - a fullstack web app for creating proof-of-concept designs using Puck React visual editor. Built with ASP.NET Core 10.0 using Vertical Slices Architecture with CQRS pattern.
 
-**Current State**: User management endpoints are mocked with in-memory data storage.
-
 ---
 
 ## Phase 1: Core Data Infrastructure

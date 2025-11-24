@@ -35,11 +35,11 @@ export function Sidebar() {
               </li>
               <li className="nav-item">
                 <Link
-                  to="/about"
-                  className={isActive('/about') ? 'nav-link active' : 'nav-link'}
+                  to="/pocs"
+                  className={location.pathname.startsWith('/pocs') ? 'nav-link active' : 'nav-link'}
                 >
-                  <span className="nav-icon">ℹ️</span>
-                  <span className="nav-label">About</span>
+                  <span className="nav-icon">📁</span>
+                  <span className="nav-label">My PoCs</span>
                 </Link>
               </li>
             </>

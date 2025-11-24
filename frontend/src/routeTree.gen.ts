@@ -11,8 +11,11 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as RegisterRouteImport } from './routes/register'
 import { Route as LoginRouteImport } from './routes/login'
-import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as PocsIndexRouteImport } from './routes/pocs.index'
+import { Route as PocsNewRouteImport } from './routes/pocs.new'
+import { Route as PocsPocIdViewRouteImport } from './routes/pocs.$pocId.view'
+import { Route as PocsPocIdEditRouteImport } from './routes/pocs.$pocId.edit'
 
 const RegisterRoute = RegisterRouteImport.update({
   id: '/register',
@@ -24,49 +27,98 @@ const LoginRoute = LoginRouteImport.update({
   path: '/login',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AboutRoute = AboutRouteImport.update({
-  id: '/about',
-  path: '/about',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PocsIndexRoute = PocsIndexRouteImport.update({
+  id: '/pocs/',
+  path: '/pocs/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PocsNewRoute = PocsNewRouteImport.update({
+  id: '/pocs/new',
+  path: '/pocs/new',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PocsPocIdViewRoute = PocsPocIdViewRouteImport.update({
+  id: '/pocs/$pocId/view',
+  path: '/pocs/$pocId/view',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PocsPocIdEditRoute = PocsPocIdEditRouteImport.update({
+  id: '/pocs/$pocId/edit',
+  path: '/pocs/$pocId/edit',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/about': typeof AboutRoute
   '/login': typeof LoginRoute
   '/register': typeof RegisterRoute
+  '/pocs/new': typeof PocsNewRoute
+  '/pocs': typeof PocsIndexRoute
+  '/pocs/$pocId/edit': typeof PocsPocIdEditRoute
+  '/pocs/$pocId/view': typeof PocsPocIdViewRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/about': typeof AboutRoute
   '/login': typeof LoginRoute
   '/register': typeof RegisterRoute
+  '/pocs/new': typeof PocsNewRoute
+  '/pocs': typeof PocsIndexRoute
+  '/pocs/$pocId/edit': typeof PocsPocIdEditRoute
+  '/pocs/$pocId/view': typeof PocsPocIdViewRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/about': typeof AboutRoute
   '/login': typeof LoginRoute
   '/register': typeof RegisterRoute
+  '/pocs/new': typeof PocsNewRoute
+  '/pocs/': typeof PocsIndexRoute
+  '/pocs/$pocId/edit': typeof PocsPocIdEditRoute
+  '/pocs/$pocId/view': typeof PocsPocIdViewRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/about' | '/login' | '/register'
+  fullPaths:
+    | '/'
+    | '/login'
+    | '/register'
+    | '/pocs/new'
+    | '/pocs'
+    | '/pocs/$pocId/edit'
+    | '/pocs/$pocId/view'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/about' | '/login' | '/register'
-  id: '__root__' | '/' | '/about' | '/login' | '/register'
+  to:
+    | '/'
+    | '/login'
+    | '/register'
+    | '/pocs/new'
+    | '/pocs'
+    | '/pocs/$pocId/edit'
+    | '/pocs/$pocId/view'
+  id:
+    | '__root__'
+    | '/'
+    | '/login'
+    | '/register'
+    | '/pocs/new'
+    | '/pocs/'
+    | '/pocs/$pocId/edit'
+    | '/pocs/$pocId/view'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  AboutRoute: typeof AboutRoute
   LoginRoute: typeof LoginRoute
   RegisterRoute: typeof RegisterRoute
+  PocsNewRoute: typeof PocsNewRoute
+  PocsIndexRoute: typeof PocsIndexRoute
+  PocsPocIdEditRoute: typeof PocsPocIdEditRoute
+  PocsPocIdViewRoute: typeof PocsPocIdViewRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -85,13 +137,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LoginRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/about': {
-      id: '/about'
-      path: '/about'
-      fullPath: '/about'
-      preLoaderRoute: typeof AboutRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/': {
       id: '/'
       path: '/'
@@ -99,14 +144,45 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/pocs/': {
+      id: '/pocs/'
+      path: '/pocs'
+      fullPath: '/pocs'
+      preLoaderRoute: typeof PocsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pocs/new': {
+      id: '/pocs/new'
+      path: '/pocs/new'
+      fullPath: '/pocs/new'
+      preLoaderRoute: typeof PocsNewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pocs/$pocId/view': {
+      id: '/pocs/$pocId/view'
+      path: '/pocs/$pocId/view'
+      fullPath: '/pocs/$pocId/view'
+      preLoaderRoute: typeof PocsPocIdViewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pocs/$pocId/edit': {
+      id: '/pocs/$pocId/edit'
+      path: '/pocs/$pocId/edit'
+      fullPath: '/pocs/$pocId/edit'
+      preLoaderRoute: typeof PocsPocIdEditRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  AboutRoute: AboutRoute,
   LoginRoute: LoginRoute,
   RegisterRoute: RegisterRoute,
+  PocsNewRoute: PocsNewRoute,
+  PocsIndexRoute: PocsIndexRoute,
+  PocsPocIdEditRoute: PocsPocIdEditRoute,
+  PocsPocIdViewRoute: PocsPocIdViewRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

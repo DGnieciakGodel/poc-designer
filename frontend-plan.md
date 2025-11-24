@@ -3,8 +3,6 @@
 ## Project Overview
 Frontend for PoC Designer application - a React 19 + TypeScript + Vite application with TanStack Router for navigation. The app enables users to create, manage, and edit proof-of-concept designs using the Puck visual editor.
 
-**Current State**: Basic routing structure with mocked Users page and API service layer setup.
-
 **Key Stack**:
 - React 19 with React Compiler enabled
 - TypeScript 5.9
@@ -36,17 +34,26 @@ Create `src/contexts/AuthContext.tsx`:
   - Preserve intended route for post-login redirect
 
 ### 1.2 Authentication UI Components
-Create components in `src/components/Auth/`:
 
-- [x] **LoginForm.tsx**
+- [x] **LoginPage.tsx** (`src/pages/LoginPage/LoginPage.tsx`)
+  - Uses AuthLayout for consistent design
+  - Redirects authenticated users to home
+  - Contains LoginForm component
+
+- [x] **LoginForm.tsx** (`src/pages/LoginPage/components/LoginForm/`)
   - Form fields: Username, Password
   - Validation: username required, password min 8 chars
   - Loading state during submission
   - Error message display
   - Link to register page
-  - Success: navigate to PoCs list
+  - Success: navigate to home page
 
-- [x] **RegisterForm.tsx**
+- [x] **RegisterPage.tsx** (`src/pages/RegisterPage/RegisterPage.tsx`)
+  - Uses AuthLayout for consistent design
+  - Redirects authenticated users to home
+  - Contains RegisterForm component
+
+- [x] **RegisterForm.tsx** (`src/pages/RegisterPage/components/RegisterForm/`)
   - Form fields: Username, Email, Password, Confirm Password
   - Validation:
     - Username: 3-50 chars, alphanumeric/underscore only
@@ -55,86 +62,203 @@ Create components in `src/components/Auth/`:
     - Passwords must match
   - Display validation errors inline
   - Loading state during submission
-  - Success: auto-login and navigate to PoCs list
+  - Success: auto-login and navigate to home page
   - Link to login page
 
-- [x] **AuthLayout.tsx**
+- [x] **AuthLayout.tsx** (`src/components/AuthLayout/`)
   - Centered layout for auth pages
-  - Logo/branding
+  - Logo/branding with gradient background
   - Responsive design
 
-### 1.3 Auth Pages
-Create pages in `src/routes/`:
+### 1.3 Auth Routes
+Create route files in `src/routes/`:
 
-- [x] **login.tsx** (Login page)
+- [x] **login.tsx** (`src/routes/login.tsx`)
   - Route: `/login`
-  - Use LoginForm component
-  - Redirect to `/` if already authenticated
-  - Show "Don't have an account? Register" link
+  - Imports and renders LoginPage component
+  - Public route (no authentication required)
 
-- [x] **register.tsx** (Registration page)
+- [x] **register.tsx** (`src/routes/register.tsx`)
   - Route: `/register`
-  - Use RegisterForm component
-  - Redirect to `/` if already authenticated
-  - Show "Already have an account? Login" link
+  - Imports and renders RegisterPage component
+  - Public route (no authentication required)
 
 ---
 
 ## Phase 2: PoC Management Pages
 
 ### 2.1 PoCs List Page
-Create `src/routes/pocs/index.tsx` and `src/pages/PoCs/PoCsListPage.tsx`:
+Create `src/routes/pocs.index.tsx` and `src/pages/PoCsListPage/PoCsListPage.tsx`:
 
-- [ ] **PoCsListPage Component**
+- [x] **Route: pocs.index.tsx** (`src/routes/pocs.index.tsx`)
+  - Route path: `/pocs`
+  - Protected route with authentication check
+  - Imports and renders PoCsListPage component
+
+- [x] **PoCsListPage Component** (`src/pages/PoCsListPage/`)
   - Requires authentication (protected route)
   - Display header: "My PoCs" with create button
-  - Implement pagination:
-    - Page size: 10 items (configurable)
-    - Page number selector
-    - Previous/Next buttons
-    - Total count display
+  - Paginated grid display (12 items per page)
+  - Loading and error states with retry functionality
 
-- [ ] **PoC Card Component** (`src/components/PoCs/PoCCard.tsx`)
-  - Display: Title, Description (truncated), Last modified date
-  - Quick actions:
-    - Edit button → navigate to editor
-    - View button → navigate to detail/preview
-    - Duplicate button → show confirmation
-    - Delete button → show confirmation dialog
+- [x] **PoC Card Component** (`src/pages/PoCsListPage/components/PoCCard/`)
+  - Display: Title, Description (truncated to 3 lines), Created/Updated dates
+  - Hover actions: Edit, Duplicate, Delete buttons
+  - Click card to navigate to detail view
+  - Responsive layout
 
-- [ ] **Search & Filter Bar**
+- [x] **Search & Filter Bar** (`src/pages/PoCsListPage/components/SearchBar/`)
   - Search input (search by Title/Description)
-  - Debounce search input (300ms)
-  - Real-time filtering with API call
-  - Clear search button
+  - Real-time search with backend API integration
+  - Clear search button with visual feedback
+  - Disabled state when query is empty
 
-- [ ] **Create PoC Button**
-  - Primary action: Navigate to editor with new PoC
+- [x] **Create PoC Button**
+  - Primary action: Navigate to `/pocs/new` editor (Phase 3 placeholder)
+  - Prominent placement in page header
 
-- [ ] **Empty State**
+- [x] **Empty State** (`src/pages/PoCsListPage/components/EmptyState/`)
   - Show message when no PoCs exist
-  - Display link to create first PoC
+  - Display "Create Your First PoC" button
+  - Separate state for search results ("No results found")
+
+- [x] **Pagination Component** (`src/pages/PoCsListPage/components/Pagination/`)
+  - Page navigation with Previous/Next buttons
+  - Smart page number display with ellipsis
+  - "Showing X-Y of Z" information display
+
+- [x] **PocsGrid Component** (`src/pages/PoCsListPage/components/PocsGrid/`)
+  - Responsive grid layout (auto-fill, min 320px)
+  - 3+ columns on desktop, 1 column on mobile
 
 ### 2.2 PoC Detail/Preview Page
-Create `src/routes/pocs/$pocId/view.tsx` and component:
+Create `src/routes/pocs.$pocId.view.tsx` and `src/pages/PoCDetailPage/PoCDetailPage.tsx`:
 
-- [ ] **PoCDetailPage Component**
-  - Requires authentication + ownership check
-  - Display: Title, Description, CreatedAt, UpdatedAt
-  - Show Puck preview (read-only mode)
-  - Actions: Edit, Duplicate, Delete, Back
+- [x] **Route: pocs.$pocId.view.tsx** (`src/routes/pocs.$pocId.view.tsx`)
+  - Route path: `/pocs/{pocId}/view`
+  - Protected route with authentication check
+  - Use route params to get pocId
+  - Loading and error states
 
-- [ ] **PoCPreview Component** (`src/components/PoCs/PoCPreview.tsx`)
-  - Render Puck content in read-only mode
-  - Handle JSON deserialization
-  - Error state if content is invalid
+- [x] **PoCDetailPage Component** (`src/pages/PoCDetailPage/`)
+  - Requires authentication + ownership check (backend enforced)
+  - Display full PoC metadata (title, description, created/updated dates)
+  - Actions: Edit, Duplicate, Delete (with confirmation), Back to list
+  - Formatted date/time display
+  - Responsive action button layout
+
+- [x] **PoCPreview Component** (`src/pages/PoCDetailPage/components/PoCPreview/`)
+  - Placeholder for Phase 3 Puck Render integration
+  - Collapsible JSON debug view for development
+  - Error state if content is invalid JSON
+  - Phase 3: Will render Puck content with `<Render>` component
 
 ---
 
-## Phase 3: PoC Editor Page
+## Phase 3: API Service Layer
 
-### 3.1 Editor Setup & Layout
-Create `src/routes/pocs/new.tsx` and `src/routes/pocs/$pocId/edit.tsx`:
+### 3.1 Authentication Service
+Update `src/api/authService.ts`:
+
+- [x] **AuthService**
+  ```typescript
+  - register(username, email, password): Promise<AuthResponse>
+  - login(username, password): Promise<AuthResponse>
+  - logout(): Promise<void>
+  - getCurrentUser(): Promise<User>
+  - refreshToken(): Promise<string>
+  ```
+
+- [x] **AuthResponse Interface**
+  ```typescript
+  - token: string
+  - userId: number
+  - username: string
+  - email: string
+  - expiresIn: number
+  ```
+
+### 3.2 PoC Service 
+Create `src/api/pocService.ts`:
+
+- [x] **PoCService** (177 lines, fully typed)
+  - `listUserPoCs(pageNumber, pageSize)` - Paginated list
+  - `getPoCById(id)` - Single PoC with full content
+  - `createPoC(data)` - Create new (ready for Phase 3)
+  - `updatePoC(id, data)` - Update existing (ready for Phase 3)
+  - `deletePoC(id)` - Delete permanently
+  - `searchPoCs(searchTerm, pageNumber, pageSize)` - Search with pagination
+  - `duplicatePoC(id, newTitle?)` - Duplicate with optional custom title
+
+- [x] **Interface Definitions** (Full TypeScript type safety)
+  - `PoC` - Summary with id, title, description, dates
+  - `PoCDetail` - Extends PoC with content field
+  - `PoCsListResponse` - Paginated list response
+  - `SearchPoCsResponse` - Extends list response with searchTerm
+  - `CreatePoCRequest`, `UpdatePoCRequest` - Request DTOs
+  - `CreatePoCResponse`, `UpdatePoCResponse`, `DuplicatePoCResponse` - Response DTOs
+
+### 3.3 Axios Interceptors
+Update `src/api/axiosClient.ts`:
+
+- [x] **Request Interceptor**
+  - Attach JWT token to all requests (Authorization: Bearer {token})
+  - Add request ID header for tracing
+
+- [x] **Response Interceptor**
+  - Handle 401 (Unauthorized): redirect to login, clear token
+  - Handle 403 (Forbidden): show error toast
+  - Handle 404 (Not Found): show error message
+  - Handle 500 (Server Error): show generic error
+  - Parse error messages from ProblemDetails response
+
+- [x] **Token Management**
+  - Retrieve token from localStorage
+  - Update token on login
+  - Clear token on logout
+
+---
+
+## Phase 4: UI Components & Utilities
+
+### 4.1 Common Components
+Create reusable components in `src/components/`:
+
+- [ ] **Button.tsx** (primary, secondary, danger variants)
+- [ ] **Input.tsx** (text input with error state, label, helper text)
+- [ ] **Textarea.tsx** (for descriptions)
+- [ ] **Modal.tsx** (confirmation dialogs, forms)
+- [ ] **Toast/Notification.tsx** (success, error, warning, info)
+- [ ] **Loading.tsx** (spinner, skeleton loaders)
+- [ ] **Card.tsx** (reusable card component)
+- [ ] **Badge.tsx** (status indicators)
+- [ ] **Pagination.tsx** (page controls)
+- [ ] **SearchInput.tsx** (with debounce)
+
+### 4.2 Toast Notification System
+Create `src/contexts/ToastContext.tsx`:
+
+- [ ] **Add sonner package**
+  - Set-up toast container
+  - Use for alerts and handlig errors
+  - Indicate loading
+
+### 4.3 Loading & Error States
+- [ ] **Error Boundary Component** (`src/components/ErrorBoundary.tsx`)
+  - Catch React errors
+  - Display error message
+
+- [ ] **Loading States**
+  - Page-level loading skeleton
+  - Component-level spinners
+  - Avoid layout shift (fixed dimensions)
+
+---
+
+## Phase 5: PoC Editor Page
+
+### 5.1 Editor Setup & Layout
+Create `src/routes/pocs.new.tsx` and `src/routes/pocs.$pocId.edit.tsx`:
 
 - [ ] **PoCEditorPage Component**
   - Requires authentication
@@ -150,7 +274,7 @@ Create `src/routes/pocs/new.tsx` and `src/routes/pocs/$pocId/edit.tsx`:
   - Sidebar collapsible for mobile
   - Prevent accidental page closes with unsaved changes
 
-### 3.2 Puck Editor Integration
+### 5.2 Puck Editor Integration
 Create `src/components/Editor/PuckCanvas.tsx`:
 
 - [ ] **PuckCanvas Component**
@@ -174,7 +298,7 @@ Create `src/components/Editor/PuckCanvas.tsx`:
     - Layout properties (margin, padding, width)
     - Interaction properties
 
-### 3.3 Auto-Save & State Management
+### 5.3 Auto-Save & State Management
 Create `src/contexts/EditorContext.tsx`:
 
 - [ ] **EditorContext**
@@ -187,7 +311,7 @@ Create `src/contexts/EditorContext.tsx`:
   - Access editor state throughout page
   - Provide save/undo/redo helpers
 
-### 3.4 Save Functionality
+### 5.4 Save Functionality
 Create `src/components/Editor/SavePanel.tsx`:
 
 - [ ] **Save Panel**
@@ -204,299 +328,54 @@ Create `src/components/Editor/SavePanel.tsx`:
   - Warn user if navigating away with unsaved changes
   - Use `beforeunload` event
 
-### 3.5 Editor State Persistence
+### 5.5 Editor State Persistence
 - [ ] Store editor state in localStorage (draft)
   - Auto-recover on page reload
   - Clear on successful save
   - Show recovery notification
 
----
+## Phase 6: Navigation & Routing
 
-## Phase 4: API Service Layer
+### 6.1 Route Structure
+Route files in `src/routes/` (flat structure with naming conventions):
 
-### 4.1 Authentication Service
-Update `src/api/authService.ts`:
+- [x] **__root.tsx** - Root layout with AuthProvider, Sidebar, and Outlet
+- [x] **index.tsx** - Home page (protected with ProtectedRoute) → `/`
+- [x] **login.tsx** - Login page (public route) → `/login`
+- [x] **register.tsx** - Registration page (public route) → `/register`
+- [x] **about.tsx** - About page (protected with ProtectedRoute) → `/about`
+- [x] **pocs.index.tsx** - PoCs list page (protected) → `/pocs`
+- [x] **pocs.new.tsx** - New PoC editor placeholder (protected) → `/pocs/new`
+- [x] **pocs.$pocId.edit.tsx** - Edit PoC placeholder (protected) → `/pocs/{pocId}/edit`
+- [x] **pocs.$pocId.view.tsx** - View PoC details (protected) → `/pocs/{pocId}/view`
+- [ ] **_not-found.tsx** - 404 page
 
-- [x] **AuthService**
-  ```typescript
-  - register(username, email, password): Promise<AuthResponse>
-  - login(username, password): Promise<AuthResponse>
-  - logout(): Promise<void>
-  - getCurrentUser(): Promise<User>
-  - refreshToken(): Promise<string>
-  ```
+**TanStack Router File Naming Convention:**
+- Dot notation (`.`) creates nested routes: `pocs.index.tsx` → `/pocs`
+- Dollar sign (`$`) indicates route parameters: `pocs.$pocId.edit.tsx` → `/pocs/{pocId}/edit`
+- Underscore prefix (`_`) creates pathless/layout routes
 
-- [x] **AuthResponse Interface**
-  ```typescript
-  - token: string
-  - userId: number
-  - username: string
-  - email: string
-  - expiresIn: number
-  ```
-
-### 4.2 PoC Service
-Create `src/api/pocService.ts`:
-
-- [ ] **PoCService**
-  ```typescript
-  - createPoC(title, description, content): Promise<PoCResponse>
-  - getPoC(pocId): Promise<PoCDetailResponse>
-  - listUserPoCs(page, pageSize): Promise<PoCsListResponse>
-  - updatePoC(pocId, title, description, content): Promise<PoCResponse>
-  - deletePoC(pocId): Promise<void>
-  - duplicatePoC(pocId, newTitle?): Promise<PoCResponse>
-  - searchPoCs(searchTerm, page, pageSize): Promise<PoCsListResponse>
-  ```
-
-- [ ] **Interface Definitions**
-  ```typescript
-  - PoC (id, userId, title, description, createdAt, updatedAt)
-  - PoCDetail extends PoC (content)
-  - PoCResponse (standard PoC response)
-  - PoCDetailResponse (includes content)
-  - PoCsListResponse (items[], totalCount, page, pageSize)
-  ```
-
-### 4.3 Axios Interceptors
-Update `src/api/axiosClient.ts`:
-
-- [x] **Request Interceptor**
-  - Attach JWT token to all requests (Authorization: Bearer {token})
-  - Add request ID header for tracing
-
-- [x] **Response Interceptor**
-  - Handle 401 (Unauthorized): redirect to login, clear token
-  - Handle 403 (Forbidden): show error toast
-  - Handle 404 (Not Found): show error message
-  - Handle 500 (Server Error): show generic error
-  - Parse error messages from ProblemDetails response
-
-- [x] **Token Management**
-  - Retrieve token from localStorage
-  - Update token on login
-  - Clear token on logout
-
----
-
-## Phase 5: UI Components & Utilities
-
-### 5.1 Common Components
-Create reusable components in `src/components/`:
-
-- [ ] **Button.tsx** (primary, secondary, danger variants)
-- [ ] **Input.tsx** (text input with error state, label, helper text)
-- [ ] **Textarea.tsx** (for descriptions)
-- [ ] **Modal.tsx** (confirmation dialogs, forms)
-- [ ] **Toast/Notification.tsx** (success, error, warning, info)
-- [ ] **Loading.tsx** (spinner, skeleton loaders)
-- [ ] **Card.tsx** (reusable card component)
-- [ ] **Badge.tsx** (status indicators)
-- [ ] **Pagination.tsx** (page controls)
-- [ ] **SearchInput.tsx** (with debounce)
-
-### 5.2 Toast Notification System
-Create `src/contexts/ToastContext.tsx`:
-
-- [ ] **ToastProvider & useToast Hook**
-  - Methods: `success()`, `error()`, `warning()`, `info()`
-  - Auto-dismiss after 5 seconds
-  - Manual close option
-  - Queue multiple toasts
-  - Position: top-right corner
-
-### 5.3 Loading & Error States
-- [ ] **Error Boundary Component** (`src/components/ErrorBoundary.tsx`)
-  - Catch React errors
-  - Display error message
-  - Provide reset button
-
-- [ ] **Loading States**
-  - Page-level loading skeleton
-  - Component-level spinners
-  - Avoid layout shift (fixed dimensions)
-
-### 5.4 Utility Hooks
-Create `src/hooks/`:
-
-- [ ] **useFetch<T>()** - Generic data fetching with loading/error states
-- [ ] **useLocalStorage<T>()** - Persist state to localStorage
-- [ ] **useDebounce<T>()** - Debounce values for search, etc.
-- [ ] **usePagination()** - Manage pagination state
-- [ ] **useConfirmDialog()** - Confirmation dialog state
-- [ ] **useAsync<T>()** - Generic async operation handler
-
----
-
-## Phase 6: Styling & Theming
-
-### 6.1 CSS Organization
-- [ ] **Global Styles** (`src/index.css`)
-  - CSS variables for colors, spacing, typography
-  - Reset styles
-  - Base element styles
-
-- [ ] **Component Styles**
-  - CSS Modules for each component (Component.module.css)
-  - BEM naming convention for classes
-  - Mobile-first responsive design
-
-- [ ] **Layout Styles** (`src/routes/root.css`)
-  - App grid layout
-  - Sidebar styling
-  - Main content area
-
-### 6.2 Design System
-- [ ] **Color Palette**
-  - Primary colors (brand)
-  - Neutral colors (grays)
-  - Status colors (success, error, warning, info)
-  - Semantic colors (background, text, border)
-
-- [ ] **Typography**
-  - Font family (system fonts preferred)
-  - Font sizes: xs, sm, base, lg, xl, 2xl
-  - Font weights: 400, 500, 600, 700
-
-- [ ] **Spacing Scale**
-  - 4px, 8px, 12px, 16px, 24px, 32px, 48px
-
-- [ ] **Component Variants**
-  - Buttons: primary, secondary, outline, ghost
-  - Inputs: default, error, disabled
-  - Cards: elevated, outlined
-
----
-
-## Phase 7: Navigation & Routing
-
-### 7.1 Route Structure
-Create route files in `src/routes/`:
-
-- [x] **/__root.tsx** (layout, auth provider)
-- [x] **/index.tsx** → redirect or PoCs list
-- [x] **/login.tsx** (auth page)
-- [x] **/register.tsx** (auth page)
-- [ ] **/pocs/index.tsx** (PoCs list page, protected)
-- [ ] **/pocs/new.tsx** (new PoC editor, protected)
-- [ ] **/pocs/$pocId/edit.tsx** (edit PoC, protected)
-- [ ] **/pocs/$pocId/view.tsx** (view PoC details, protected)
-- [x] **/about.tsx** (about page, protected)
-- [ ] **/_not-found.tsx** (404 page)
-
-### 7.2 Route Guards
+### 6.2 Route Guards
 Create `src/utils/routeGuards.ts`:
 
 - [x] **requireAuth()** - Redirect to login if not authenticated (via ProtectedRoute)
 - [ ] **requireNotAuth()** - Redirect to PoCs if already authenticated
 - [ ] **checkPoCOwnership()** - Verify user owns the PoC (on detail/edit pages)
 
-### 7.3 Navigation
-Update `src/components/Sidebar.tsx`:
+### 6.3 Navigation
+`src/components/Sidebar/Sidebar.tsx`:
 
-- [ ] **Sidebar Navigation**
-  - Logo/branding
+- [x] **Sidebar Navigation** (Partially Complete)
+  - App title/branding: "PoC Designer"
   - Nav links:
-    - Home / PoCs List
-    - Create PoC button
-    - About
-  - User menu (dropdown with username, logout)
-  - Responsive hamburger menu for mobile
-
----
-
-## Phase 8: Environment & Configuration
-
-### 8.1 Environment Variables
-Update `.env` files:
-
-- [x] **.env** (shared)
-  ```
-  VITE_API_BASE_URL=http://localhost:5241
-  VITE_APP_NAME=PoC Designer
-  VITE_APP_VERSION=1.0.0
-  ```
-
-- [ ] **.env.development** (development overrides)
-  ```
-  VITE_DEBUG=true
-  VITE_MOCK_DELAY=300
-  ```
-
-- [ ] **.env.production** (production)
-  ```
-  VITE_API_BASE_URL=https://api.poc-designer.com
-  VITE_DEBUG=false
-  ```
-
-### 8.2 Configuration Module
-Create `src/config/index.ts`:
-
-- [ ] **Config object** with typed environment variables
-- [ ] Validation of required variables on app start
-
----
-
-## Phase 9: Performance Optimization
-
-### 9.1 Code Splitting
-- [ ] Leverage Vite's auto code-splitting
-- [ ] Lazy load route components with `React.lazy()`
-- [ ] Lazy load heavy components (Puck Editor)
-
-### 9.2 Image & Asset Optimization
-- [ ] Optimize images (JPEG, WebP)
-- [ ] Use SVGs for icons
-- [ ] Serve responsive images
-
-### 9.3 State & Re-render Optimization
-- [ ] Use React.memo for components that don't need frequent updates
-- [ ] Memoize callbacks with useCallback
-- [ ] Memoize expensive computations with useMemo
-- [ ] Avoid prop drilling (use context)
-
-### 9.4 Bundle Analysis
-- [ ] Use `vite-plugin-visualizer` to analyze bundle size
-- [ ] Identify and reduce large dependencies
-
----
-
-## Phase 10: Accessibility & UX
-
-### 11.1 Accessibility
-- [ ] Semantic HTML (nav, main, article, etc.)
-- [ ] ARIA labels for interactive elements
-- [ ] Keyboard navigation (Tab, Enter, Escape)
-- [ ] Focus management
-- [ ] Color contrast ratios (WCAG AA)
-- [ ] Alt text for images
-
-### 11.2 UX Improvements
-- [ ] Form error messages (inline validation)
-- [ ] Loading states with spinners
-- [ ] Success/error notifications (toasts)
-- [ ] Confirmation dialogs for destructive actions
-- [ ] Skeleton loaders for better perceived performance
-- [ ] Responsive design (mobile-first)
-
----
-
-## Phase 11: Documentation & Deployment
-
-### 12.1 Documentation
-- [ ] Update README with setup instructions
-- [ ] Document API service methods
-- [ ] Document custom hooks
-- [ ] Create COMPONENT.md for component library
-- [ ] Add JSDoc comments to functions
-- [ ] Document routing structure
-
-### 12.2 Build & Deployment
-- [ ] Configure build command in package.json
-- [ ] Setup environment variables for production
-- [ ] Optimize production build
-- [ ] Test production build locally
-- [ ] Document deployment process
+    - [x] Home (to: "/")
+    - [x] About (to: "/about")
+    - [ ] PoCs List (to: "/pocs")
+    - [ ] Create PoC button
+  - [x] User info display (username when authenticated)
+  - [x] Logout button with navigation to login
+  - [ ] User menu dropdown
+  - [ ] Responsive hamburger menu for mobile
 
 ---
 
@@ -540,70 +419,45 @@ POST /api/pocs/{id}/duplicate → PoCResponse
 ## Component Hierarchy
 
 ```
-App
-├─ AuthProvider
-│  ├─ ToastProvider
-│  │  ├─ RootLayout
-│  │  │  ├─ Sidebar
-│  │  │  └─ main
-│  │  │     ├─ LoginPage (LoginForm)
-│  │  │     ├─ RegisterPage (RegisterForm)
-│  │  │     ├─ PoCsListPage
-│  │  │     │  ├─ SearchBar
-│  │  │     │  ├─ PoCCard (multiple)
-│  │  │     │  └─ Pagination
-│  │  │     ├─ PoCEditorPage
-│  │  │     │  ├─ EditorHeader
-│  │  │     │  ├─ EditorLayout
-│  │  │     │  │  ├─ PuckCanvas
-│  │  │     │  │  ├─ ComponentLibrary
-│  │  │     │  │  └─ PropertiesPanel
-│  │  │     │  └─ SavePanel
-│  │  │     ├─ PoCDetailPage
-│  │  │     └─ NotFoundPage
+App (__root.tsx)
+├─ AuthProvider (wraps entire app)
+│  ├─ RootLayout
+│  │  ├─ Sidebar (src/components/Sidebar/)
+│  │  └─ Outlet (child routes)
+│  │     ├─ HomePage (index.tsx) [Protected]
+│  │     ├─ LoginPage (src/pages/LoginPage/)
+│  │     │  ├─ AuthLayout (src/components/AuthLayout/)
+│  │     │  └─ LoginForm (src/pages/LoginPage/components/LoginForm/)
+│  │     ├─ RegisterPage (src/pages/RegisterPage/)
+│  │     │  ├─ AuthLayout
+│  │     │  └─ RegisterForm (src/pages/RegisterPage/components/RegisterForm/)
+│  │     ├─ HomePage (src/pages/HomePage/) [Protected]
+│  │     ├─ PoCsListPage (TODO)
+│  │     │  ├─ SearchBar
+│  │     │  ├─ PoCCard (multiple)
+│  │     │  └─ Pagination
+│  │     ├─ PoCEditorPage (TODO)
+│  │     │  ├─ EditorHeader
+│  │     │  ├─ EditorLayout
+│  │     │  │  ├─ PuckCanvas
+│  │     │  │  ├─ ComponentLibrary
+│  │     │  │  └─ PropertiesPanel
+│  │     │  └─ SavePanel
+│  │     ├─ PoCDetailPage (TODO)
+│  │     └─ NotFoundPage (TODO)
+│
+├─ Shared Components (src/components/)
+│  ├─ AuthLayout/ (used by LoginPage, RegisterPage)
+│  ├─ ProtectedRoute/ (wraps protected routes)
+│  └─ Sidebar/ (global navigation)
+│
+├─ Page-Specific Components
+│  ├─ src/pages/LoginPage/components/LoginForm/
+│  └─ src/pages/RegisterPage/components/RegisterForm/
 ```
 
----
-
-## Implementation Priority (Recommended Order)
-
-### Must Have (MVP)
-1. Authentication (Login, Register, Auth Context)
-2. PoC List Page (fetch, display, paginate)
-3. PoC Editor (Puck integration, basic save)
-4. API Service Layer (auth + PoC endpoints)
-5. Basic styling and navigation
-
-### Nice to Have (Phase 2)
-1. PoC Search & Filter
-2. PoC Detail/Preview Page
-3. Duplicate PoC functionality
-4. Auto-save with visual feedback
-5. Toast notifications
-6. Component library
-
-### Future (Phase 3+)
-1. Performance optimization
-2. Advanced Puck features
-3. Export functionality
-4. Advanced accessibility
-5. E2E testing (optional)
-
----
-
-## Success Criteria
-
-- [ ] User can register and login successfully
-- [ ] User can create, read, update, delete PoCs
-- [ ] User can only see their own PoCs
-- [ ] Editor integrates Puck for visual design
-- [ ] Auto-save works without blocking UI
-- [ ] All validation errors are displayed clearly
-- [ ] Loading states shown during API calls
-- [ ] 401 errors redirect to login
-- [ ] 404 errors show proper message
-- [ ] App is responsive on mobile/tablet
-- [ ] Navigation works smoothly
-- [ ] No console errors or warnings
-- [ ] TypeScript strict mode enabled
-- [ ] ESLint passes all checks
+**Directory Structure Pattern:**
+- **Pages**: `src/pages/[PageName]/[PageName].tsx`
+- **Page-specific components**: `src/pages/[PageName]/components/[ComponentName]/`
+- **Shared components**: `src/components/[ComponentName]/`
+- **Routes**: `src/routes/*.tsx` (import and render page components)

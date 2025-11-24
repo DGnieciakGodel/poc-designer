@@ -4,6 +4,11 @@
 
 This frontend is built using **React 19** with **TypeScript**, **Vite** as the build tool, and **TanStack Router** for file-based routing. The application follows modern React best practices with a component-based architecture, Context API for state management, and a modular CSS approach.
 
+**Current Status**: Phase 1 & 2 Complete
+- ✅ Authentication system with JWT token management
+- ✅ PoC Management (list, detail, search, pagination)
+- ⏳ Puck Editor integration (Phase 3)
+
 ## Technology Stack
 
 - **React 19.1.1**: Latest React with React Compiler enabled
@@ -21,7 +26,8 @@ frontend/
 ├── src/
 │   ├── api/                    # API service layer
 │   │   ├── axiosClient.ts      # Configured Axios instance with interceptors
-│   │   └── authService.ts      # Authentication API calls
+│   │   ├── authService.ts      # Authentication API calls
+│   │   └── pocService.ts       # PoC CRUD operations and search
 │   ├── components/             # Shared/common UI components
 │   │   ├── AuthLayout/         # Shared auth page layout
 │   │   │   ├── AuthLayout.tsx
@@ -34,26 +40,43 @@ frontend/
 │   ├── contexts/               # React Context providers
 │   │   └── AuthContext.tsx     # Authentication state management
 │   ├── pages/                  # Page components (route-level components)
-│   │   ├── AboutPage/
-│   │   │   ├── AboutPage.tsx
-│   │   │   └── AboutPage.css
+│   │   ├── HomePage/
+│   │   │   ├── HomePage.tsx
+│   │   │   └── HomePage.css
 │   │   ├── LoginPage/
 │   │   │   ├── LoginPage.tsx
 │   │   │   └── components/     # Components specific to LoginPage
 │   │   │       └── LoginForm/
 │   │   │           ├── LoginForm.tsx
 │   │   │           └── LoginForm.css
-│   │   └── RegisterPage/
-│   │       ├── RegisterPage.tsx
-│   │       └── components/     # Components specific to RegisterPage
-│   │           └── RegisterForm/
-│   │               └── RegisterForm.tsx
+│   │   ├── RegisterPage/
+│   │   │   ├── RegisterPage.tsx
+│   │   │   └── components/     # Components specific to RegisterPage
+│   │   │       └── RegisterForm/
+│   │   │           └── RegisterForm.tsx
+│   │   ├── PoCsListPage/       # PoC list with search & pagination
+│   │   │   ├── PoCsListPage.tsx
+│   │   │   ├── PoCsListPage.css
+│   │   │   └── components/
+│   │   │       ├── SearchBar/
+│   │   │       ├── PoCCard/
+│   │   │       ├── PocsGrid/
+│   │   │       ├── Pagination/
+│   │   │       └── EmptyState/
+│   │   └── PoCDetailPage/      # PoC detail view with actions
+│   │       ├── PoCDetailPage.tsx
+│   │       ├── PoCDetailPage.css
+│   │       └── components/
+│   │           └── PoCPreview/
 │   ├── routes/                 # TanStack Router file-based routes
 │   │   ├── __root.tsx          # Root layout with providers
-│   │   ├── index.tsx           # Home page route
+│   │   ├── index.tsx           # Home page route (renders HomePage)
 │   │   ├── login.tsx           # Login page route
 │   │   ├── register.tsx        # Register page route
-│   │   └── about.tsx           # About page route
+│   │   ├── pocs.index.tsx      # PoCs list page route
+│   │   ├── pocs.$pocId.view.tsx # PoC detail page route
+│   │   ├── pocs.new.tsx        # New PoC editor (Phase 3)
+│   │   └── pocs.$pocId.edit.tsx # Edit PoC editor (Phase 3)
 │   ├── assets/                 # Static assets (images, fonts, etc.)
 │   ├── index.css               # Global styles
 │   ├── main.tsx                # Application entry point
@@ -119,6 +142,16 @@ export const authService = {
   getCurrentUser: async (): Promise<User>
   logout: (): void
 }
+
+export const pocService = {
+  listUserPoCs: async (pageNumber, pageSize): Promise<PoCsListResponse>
+  getPoCById: async (id): Promise<PoCDetail>
+  createPoC: async (data): Promise<CreatePoCResponse>
+  updatePoC: async (id, data): Promise<UpdatePoCResponse>
+  deletePoC: async (id): Promise<void>
+  searchPoCs: async (searchTerm, pageNumber, pageSize): Promise<SearchPoCsResponse>
+  duplicatePoC: async (id, newTitle?): Promise<DuplicatePoCResponse>
+}
 ```
 
 ### 3. Routing & Navigation
@@ -130,6 +163,10 @@ export const authService = {
 /login               → login.tsx (public, redirects to home if authenticated)
 /register            → register.tsx (public, redirects to home if authenticated)
 /about               → about.tsx (public)
+/pocs                → pocs.index.tsx (protected, PoC list with search & pagination)
+/pocs/{id}/view      → pocs.$pocId.view.tsx (protected, PoC detail page)
+/pocs/new            → pocs.new.tsx (protected, editor - Phase 3)
+/pocs/{id}/edit      → pocs.$pocId.edit.tsx (protected, editor - Phase 3)
 ```
 
 **Route Protection:**
@@ -458,23 +495,6 @@ export const pocService = {
 </Link>
 ```
 
-## Testing Strategy (Future)
-
-### Unit Tests
-- Component rendering tests
-- Hook tests (useAuth, custom hooks)
-- Service layer tests (mocked axios)
-
-### Integration Tests
-- Authentication flow end-to-end
-- Form submission and validation
-- Navigation and routing
-
-### Tools (to be added)
-- Vitest for unit tests
-- React Testing Library for component tests
-- MSW (Mock Service Worker) for API mocking
-
 ## Security Considerations
 
 ### Current Implementation
@@ -512,14 +532,53 @@ export const pocService = {
 - Skip navigation links
 - Color contrast compliance (WCAG 2.1 AA)
 
-## Next Steps (Phase 2)
+## Phase 2 Implementation (✅ Complete)
 
 ### PoC Management Features
-- PoC list page with pagination
-- PoC detail/preview page
-- PoC editor with Puck integration
-- Search and filtering
-- CRUD operations for PoCs
+- ✅ PoC list page with pagination (12 items per page)
+- ✅ PoC detail/preview page with actions
+- ✅ Search functionality (by title/description)
+- ✅ CRUD operations (Create/Update via API, Read, Delete)
+- ✅ Duplicate PoC functionality
+- ✅ Responsive grid layout (3+ columns desktop, 1 mobile)
+- ✅ Empty states and loading indicators
+- ✅ Error handling with retry functionality
+
+### Components Implemented (Phase 2)
+**PoCs List Page:**
+- `PoCsListPage` - Main list container with state management
+- `SearchBar` - Search input with clear button
+- `PoCCard` - Individual card with hover actions (Edit, Duplicate, Delete)
+- `PocsGrid` - Responsive grid layout
+- `Pagination` - Smart pagination with page numbers and navigation
+- `EmptyState` - Conditional empty state messaging
+
+**PoC Detail Page:**
+- `PoCDetailPage` - Full detail view with metadata
+- `PoCPreview` - Preview placeholder (Phase 3: will use Puck Render)
+
+### API Integration (Phase 2)
+All backend endpoints integrated:
+- `GET /api/pocs` - List with pagination
+- `GET /api/pocs/{id}` - Get single PoC with content
+- `POST /api/pocs` - Create (ready for Phase 3 editor)
+- `PUT /api/pocs/{id}` - Update (ready for Phase 3 editor)
+- `DELETE /api/pocs/{id}` - Delete with confirmation
+- `GET /api/pocs/search?q=...` - Search with pagination
+- `POST /api/pocs/{id}/duplicate` - Duplicate with optional title
+
+## Next Steps (Phase 3: Puck Editor)
+
+### Editor Implementation
+- Install `@measured/puck` package
+- Create PoCEditorPage component
+- Integrate Puck visual editor canvas
+- Implement auto-save functionality (every 30 seconds)
+- Create component library configuration
+- Add properties panel for selected components
+- Replace PoCPreview placeholder with Puck Render
+- Add before-unload protection for unsaved changes
+- Implement draft recovery from localStorage
 
 ### UI Component Library
 - Button component (primary, secondary, danger variants)

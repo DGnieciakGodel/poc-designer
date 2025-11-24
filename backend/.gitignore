@@ -8,6 +8,8 @@
 
 # SQLite database files
 *.db
+*.db-shm
+*.db-wal
 
 # Application settings
 appsettings.Development.json
