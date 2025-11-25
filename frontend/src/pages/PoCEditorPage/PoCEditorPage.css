@@ -1,0 +1,12 @@
+.editor-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  background-color: #f7fafc;
+}
+
+.poc-editor-page {
+  height: 100vh;
+  overflow: hidden;
+}

@@ -1,5 +1,6 @@
 import { createFileRoute, Navigate } from '@tanstack/react-router'
 import { useAuth } from '../contexts/AuthContext'
+import { PoCEditorPage } from '../pages/PoCEditorPage/PoCEditorPage'
 
 export const Route = createFileRoute('/pocs/$pocId/edit')({
   component: EditPoCRoute,
@@ -21,11 +22,5 @@ function EditPoCRoute() {
     return <Navigate to="/login" />
   }
 
-  // Phase 3: Implement PoCEditorPage with pocId
-  return (
-    <div style={{ padding: '2rem', textAlign: 'center' }}>
-      <h1>Edit PoC {pocId} (Coming in Phase 3)</h1>
-      <p>This page will allow you to edit existing PoCs using the Puck visual editor.</p>
-    </div>
-  )
+  return <PoCEditorPage mode="edit" pocId={Number(pocId)} />
 }

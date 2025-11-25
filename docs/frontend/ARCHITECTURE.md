@@ -4,12 +4,12 @@
 
 This frontend is built using **React 19** with **TypeScript**, **Vite** as the build tool, and **TanStack Router** for file-based routing. The application follows modern React best practices with a component-based architecture, Context API for state management, and a modular CSS approach.
 
-**Current Status**: Phase 1, 2, 3 & 4 Complete
+**Current Status**: Phase 1, 2, 3, 4 & 5 Complete
 - ✅ Authentication system with JWT token management
 - ✅ PoC Management (list, detail, search, pagination)
 - ✅ API layer
 - ✅ Common UI Components & Toast Notifications
-- ⏳ Puck Editor integration
+- ✅ Puck Editor integration with auto-save
 
 ## Technology Stack
 
@@ -19,6 +19,7 @@ This frontend is built using **React 19** with **TypeScript**, **Vite** as the b
 - **TanStack Router 1.x**: Type-safe file-based routing
 - **Axios 1.13**: HTTP client for API communication
 - **Sonner**: Toast notification library
+- **@measured/puck 0.20.2**: Visual page builder library
 - **ESLint 9**: Code linting with TypeScript and React rules
 - **CSS Modules**: Scoped styling with modular CSS files
 
@@ -63,7 +64,8 @@ frontend/
 │   │   │   └── Badge.css
 │   │   └── index.ts            # Component exports (Phase 4)
 │   ├── contexts/               # React Context providers
-│   │   └── AuthContext.tsx     # Authentication state management
+│   │   ├── AuthContext.tsx     # Authentication state management
+│   │   └── EditorContext.tsx   # Editor state management (Phase 5)
 │   ├── pages/                  # Page components (route-level components)
 │   │   ├── HomePage/
 │   │   │   ├── HomePage.tsx
@@ -88,11 +90,21 @@ frontend/
 │   │   │       ├── PocsGrid/
 │   │   │       ├── Pagination/
 │   │   │       └── EmptyState/
-│   │   └── PoCDetailPage/      # PoC detail view with actions
-│   │       ├── PoCDetailPage.tsx
-│   │       ├── PoCDetailPage.css
+│   │   ├── PoCDetailPage/      # PoC detail view with actions
+│   │   │   ├── PoCDetailPage.tsx
+│   │   │   ├── PoCDetailPage.css
+│   │   │   └── components/
+│   │   │       └── PoCPreview/
+│   │   └── PoCEditorPage/      # PoC editor with Puck (Phase 5)
+│   │       ├── PoCEditorPage.tsx
+│   │       ├── PoCEditorPage.css
 │   │       └── components/
-│   │           └── PoCPreview/
+│   │           ├── EditorContent/
+│   │           ├── EditorLayout/
+│   │           ├── SavePanel/
+│   │           ├── PuckCanvas/
+│   │           ├── puckConfig.tsx
+│   │           └── README.md
 │   ├── routes/                 # TanStack Router file-based routes
 │   │   ├── __root.tsx          # Root layout with providers
 │   │   ├── index.tsx           # Home page route (renders HomePage)
@@ -100,8 +112,8 @@ frontend/
 │   │   ├── register.tsx        # Register page route
 │   │   ├── pocs.index.tsx      # PoCs list page route
 │   │   ├── pocs.$pocId.view.tsx # PoC detail page route
-│   │   ├── pocs.new.tsx        # New PoC editor (Phase 3)
-│   │   └── pocs.$pocId.edit.tsx # Edit PoC editor (Phase 3)
+│   │   ├── pocs.new.tsx        # New PoC editor (Phase 5 complete)
+│   │   └── pocs.$pocId.edit.tsx # Edit PoC editor (Phase 5 complete)
 │   ├── assets/                 # Static assets (images, fonts, etc.)
 │   ├── index.css               # Global styles
 │   ├── main.tsx                # Application entry point
@@ -191,8 +203,8 @@ export const pocService = {
 /about               → about.tsx (public)
 /pocs                → pocs.index.tsx (protected, PoC list with search & pagination)
 /pocs/{id}/view      → pocs.$pocId.view.tsx (protected, PoC detail page)
-/pocs/new            → pocs.new.tsx (protected, editor - Phase 3)
-/pocs/{id}/edit      → pocs.$pocId.edit.tsx (protected, editor - Phase 3)
+/pocs/new            → pocs.new.tsx (protected, Puck editor - Phase 5 complete)
+/pocs/{id}/edit      → pocs.$pocId.edit.tsx (protected, Puck editor - Phase 5 complete)
 ```
 
 **Route Protection:**
@@ -686,7 +698,7 @@ export type { ButtonProps, ButtonVariant, ButtonSize } from './Button/Button'
 
 **PoC Detail Page:**
 - `PoCDetailPage` - Full detail view with metadata
-- `PoCPreview` - Preview placeholder (Phase 3: will use Puck Render)
+- `PoCPreview` - Renders PoC content using Puck's Render component (Phase 5)
 
 ### API Integration (Phase 2)
 All backend endpoints integrated:
@@ -698,23 +710,93 @@ All backend endpoints integrated:
 - `GET /api/pocs/search?q=...` - Search with pagination
 - `POST /api/pocs/{id}/duplicate` - Duplicate with optional title
 
-## Next Steps (Phase 5: Puck Editor)
+## Phase 5 Implementation (✅ Complete)
 
-### Editor Implementation
-- Install `@measured/puck` package
-- Create PoCEditorPage component
-- Integrate Puck visual editor canvas
-- Implement auto-save functionality (every 30 seconds)
-- Create component library configuration
-- Add properties panel for selected components
-- Replace PoCPreview placeholder with Puck Render
-- Add before-unload protection for unsaved changes
-- Implement draft recovery from localStorage
+### Puck Editor Integration
+Fully functional visual editor with @measured/puck:
 
-### State Management Enhancements
-- Consider Zustand or Redux Toolkit for complex state (if needed)
-- Implement optimistic updates
-- Add caching layer for API responses
+**EditorContext** (`src/contexts/EditorContext.tsx`):
+- Centralized state management for editor
+- Auto-save every 30 seconds (configurable)
+- Dirty state tracking with beforeunload warnings
+- Save status indicators (unsaved, saving, saved, error)
+- Methods: `setContent`, `setTitle`, `setDescription`, `loadData`, `save`, `markClean`
+- Toast notifications for save operations
+
+**PoCEditorPage** (`src/pages/PoCEditorPage/`):
+- Supports both create and edit modes
+- Loads existing PoC data in edit mode
+- Creates new PoC on first save
+- Auto-navigation to edit mode after creation
+- Title validation (prevents save with empty title)
+- Loading states with spinner
+
+**Editor Components** (`src/pages/PoCEditorPage/components/`):
+
+1. **EditorContent** - Core editor logic
+   - Loads PoC data via API
+   - Configures save handler
+   - Handles publish (save + navigate)
+   - Title validation before save
+
+2. **PuckCanvas** - Puck editor wrapper
+   - Wraps `@measured/puck` editor
+   - Handles content changes
+   - Supports onPublish callback
+
+3. **SavePanel** - Metadata and save controls
+   - Title input (required)
+   - Description textarea
+   - Save status indicator with colors
+   - Save button (disabled when title empty)
+
+4. **EditorLayout** - Page layout structure
+   - Header with back button
+   - Unsaved changes confirmation
+   - Grid layout (editor + panel)
+
+5. **puckConfig** - Component library (7 pre-built components)
+   - HeadingBlock (H1-H6)
+   - TextBlock (with alignment)
+   - ButtonBlock (3 variants)
+   - ImageBlock
+   - DividerBlock
+   - ContainerBlock (with nested slot)
+   - ColumnsBlock (2 columns with slots)
+   - Categories: Typography, Interactive, Media, Layout
+
+**Routes** (`src/routes/`):
+- `pocs.new.tsx` - Create mode with empty content
+- `pocs.$pocId.edit.tsx` - Edit mode with loaded data
+
+**Preview Integration** (`src/pages/PoCDetailPage/components/PoCPreview/`):
+- Uses Puck's `<Render>` component
+- Displays saved PoC content
+- Error handling for invalid JSON
+
+### Key Features
+- ✅ Real-time visual editing with drag-and-drop
+- ✅ Auto-save (30s after last change)
+- ✅ Manual save with loading state
+- ✅ Title validation
+- ✅ Publish button (save + navigate to view)
+- ✅ Navigation protection for unsaved changes
+- ✅ Multi-column layouts with nested components
+- ✅ Component library with 7 pre-built blocks
+- ✅ Loading states and error handling
+- ✅ Toast notifications
+- ✅ Responsive layout
+
+### Future Enhancements
+- Undo/redo functionality (Puck supports this)
+- Component search in library panel
+- Keyboard shortcuts
+- Responsive design editing (breakpoints)
+- More pre-built components
+- Component templates
+- Export functionality (HTML, React)
+- LocalStorage draft recovery
+- Version history
 
 ## Conventions & Best Practices
 

@@ -27,6 +27,7 @@
   border-radius: 0.375rem;
   transition: all 0.2s ease;
   resize: vertical;
+  box-sizing: border-box;
 }
 
 .textarea__field:focus {

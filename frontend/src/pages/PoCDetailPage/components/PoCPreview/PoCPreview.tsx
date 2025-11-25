@@ -1,3 +1,7 @@
+import { Render } from '@measured/puck'
+import type { Data } from '@measured/puck'
+import '@measured/puck/puck.css'
+import { puckConfig } from '../../../PoCEditorPage/components/puckConfig'
 import './PoCPreview.css'
 
 interface PoCPreviewProps {
@@ -6,23 +10,12 @@ interface PoCPreviewProps {
 
 export function PoCPreview({ content }: PoCPreviewProps) {
   try {
-    // For now, we'll just display a placeholder since Puck is not yet integrated
-    // In Phase 3, this will use the Puck Render component
-    const parsedContent = JSON.parse(content)
+    const parsedContent: Data = JSON.parse(content)
 
     return (
       <div className="poc-preview">
-        <div className="preview-placeholder">
-          <div className="placeholder-icon">🎨</div>
-          <h3 className="placeholder-title">Preview Mode</h3>
-          <p className="placeholder-description">
-            Puck editor integration coming in Phase 3. Your design is saved and ready to
-            be rendered.
-          </p>
-          <details className="preview-debug">
-            <summary>View Raw Content (Debug)</summary>
-            <pre className="preview-json">{JSON.stringify(parsedContent, null, 2)}</pre>
-          </details>
+        <div className="preview-render">
+          <Render config={puckConfig} data={parsedContent} />
         </div>
       </div>
     )

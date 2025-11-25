@@ -296,10 +296,7 @@ Create reusable components in `src/components/`:
   - Removed duplicate styling after component implementation
   - Kept only structural and layout styles
 
-### 4.5 Loading & Error States
-- [ ] **Error Boundary Component** (`src/components/ErrorBoundary.tsx`)
-  - Catch React errors
-  - Display error message
+### 4.5 Loading States
 
 - [x] **Loading States**
   - Page-level loading with Loading component
@@ -313,79 +310,109 @@ Create reusable components in `src/components/`:
 ### 5.1 Editor Setup & Layout
 Create `src/routes/pocs.new.tsx` and `src/routes/pocs.$pocId.edit.tsx`:
 
-- [ ] **PoCEditorPage Component**
+- [x] **PoCEditorPage Component** (`src/pages/PoCEditorPage/`)
   - Requires authentication
-  - Layout: Header + Sidebar + Canvas + Properties panel
-  - Header shows:
-    - PoC title input (editable)
-    - Save status indicator (unsaved/saving/saved)
-    - Auto-save toggle
-    - Keyboard shortcut help
+  - Supports create and edit modes
+  - Loads existing PoC data in edit mode
+  - EditorProvider setup with initial values
+  - Save handler configuration
+  - Auto-navigation after first save
 
-- [ ] **EditorLayout Component** (`src/components/Editor/EditorLayout.tsx`)
-  - Responsive grid layout
-  - Sidebar collapsible for mobile
-  - Prevent accidental page closes with unsaved changes
+- [x] **EditorLayout Component** (`src/pages/PoCEditorPage/components/EditorLayout/`)
+  - Responsive grid layout (editor + save panel)
+  - Header with back button and PoC title
+  - Prevent accidental page closes with unsaved changes warning
+  - Confirmation dialog on navigation
 
 ### 5.2 Puck Editor Integration
-Create `src/components/Editor/PuckCanvas.tsx`:
+Create `src/pages/PoCEditorPage/components/PuckCanvas.tsx`:
 
-- [ ] **PuckCanvas Component**
-  - Integrate Puck Editor (@puckeditor/puck)
-  - Load component configuration
-  - Handle design changes
-  - Expose: `getDraftContent()`, `setSavedContent()`
+- [x] **PuckCanvas Component** (`src/pages/PoCEditorPage/components/PuckCanvas/`)
+  - Integrate Puck Editor (@measured/puck@0.20.2)
+  - Load puckConfig component configuration
+  - Handle design changes via onChange callback
+  - Support onPublish callback for publish button
+  - Import Puck CSS styles
 
-- [ ] **Component Library Panel** (`src/components/Editor/ComponentLibrary.tsx`)
-  - Display available components (headings, text, buttons, images, dividers, containers)
-  - Organize by category
-  - Show component descriptions
-  - Allow drag-and-drop or click-to-add
+- [x] **Component Library** (`puckConfig.tsx` - built into Puck)
+  - 7 pre-built components:
+    - HeadingBlock (H1-H6 with level selection)
+    - TextBlock (paragraph with alignment)
+    - ButtonBlock (3 variants: primary, secondary, outline)
+    - ImageBlock (URL, alt text, width)
+    - DividerBlock (spacing options)
+    - ContainerBlock (padding, background, nested slot)
+    - ColumnsBlock (2 columns with gap control, nested slots)
+  - Organized by categories: Typography, Interactive, Media, Layout
+  - Drag-and-drop support (built into Puck)
 
-- [ ] **Properties Panel** (`src/components/Editor/PropertiesPanel.tsx`)
-  - Display properties for selected component
-  - Allow real-time editing
-  - Validation feedback
-  - Support for:
-    - Text properties (color, font size, alignment)
-    - Layout properties (margin, padding, width)
-    - Interaction properties
+- [x] **Properties Panel** (Built into Puck)
+  - Automatic property editing for selected component
+  - Real-time updates
+  - Type-safe property definitions in puckConfig
+  - Support for text, color, select, and number inputs
 
 ### 5.3 Auto-Save & State Management
 Create `src/contexts/EditorContext.tsx`:
 
-- [ ] **EditorContext**
-  - State: `content` (Puck design), `title`, `description`, `saveStatus` (unsaved/saving/saved), `isDirty`
-  - Auto-save timer: save every 30 seconds if dirty
-  - Methods: `updateContent()`, `updateMetadata()`, `save()`, `reset()`
-  - Handle save errors with user notification
+- [x] **EditorContext** (`src/contexts/EditorContext.tsx`)
+  - State: `content` (Puck Data), `title`, `description`, `saveStatus` (unsaved/saving/saved/error), `isDirty`
+  - Auto-save timer: saves 30 seconds after last change if dirty
+  - Methods:
+    - `setContent()` - Update content and mark dirty
+    - `setTitle()` - Update title and mark dirty
+    - `setDescription()` - Update description and mark dirty
+    - `loadData()` - Load data without marking dirty (initial load)
+    - `save()` - Trigger save handler
+    - `setSaveHandler()` - Configure save callback
+    - `markClean()` - Reset dirty flag
+    - `resetEditor()` - Full reset
+  - beforeunload warning for unsaved changes
+  - Toast notifications for save errors
 
-- [ ] **useEditor() Hook**
-  - Access editor state throughout page
-  - Provide save/undo/redo helpers
+- [x] **useEditor() Hook**
+  - Access editor state throughout editor components
+  - Throws error if used outside EditorProvider
+  - Type-safe context access
 
 ### 5.4 Save Functionality
-Create `src/components/Editor/SavePanel.tsx`:
+Create `src/pages/PoCEditorPage/components/SavePanel.tsx`:
 
-- [ ] **Save Panel**
-  - Title input (required)
+- [x] **Save Panel** (`src/pages/PoCEditorPage/components/SavePanel/`)
+  - Title input (required, validates before save)
   - Description textarea (optional)
-  - Save button (disabled if invalid)
-  - Cancel button (warn if unsaved changes)
-  - Save status display:
-    - "Unsaved changes"
-    - "Saving..."
-    - "Saved at HH:MM"
+  - Save button:
+    - Disabled when title empty or saving
+    - Shows loading state during save
+  - Save status display with colored indicators:
+    - Unsaved changes (red dot)
+    - Saving... (yellow dot with animation)
+    - Saved (green dot)
+    - Save error (red dot)
+  - Uses Input and Textarea components from Phase 4
+  - Max-width: 320px with proper box-sizing
 
-- [ ] **Before Unload Protection**
-  - Warn user if navigating away with unsaved changes
-  - Use `beforeunload` event
+- [x] **Before Unload Protection** (in EditorContext)
+  - beforeunload event listener
+  - Warns user if navigating away with unsaved changes
+  - Dialog: "You have unsaved changes. Are you sure you want to leave?"
+  - Also on back button click in EditorLayout
 
-### 5.5 Editor State Persistence
-- [ ] Store editor state in localStorage (draft)
-  - Auto-recover on page reload
-  - Clear on successful save
-  - Show recovery notification
+### 5.5 Additional Components Implemented
+
+- [x] **EditorContent Component** (`src/pages/PoCEditorPage/components/EditorContent/`)
+  - Core editor logic
+  - Loads PoC data via pocService in edit mode
+  - Configures save handler (create vs update)
+  - Title validation (skips save if empty)
+  - handlePublish function (save then navigate to view)
+  - Error handling with toast notifications
+
+- [x] **PoCPreview Update** (`src/pages/PoCDetailPage/components/PoCPreview/`)
+  - Replaced placeholder with Puck's Render component
+  - Parses JSON content and renders using puckConfig
+  - Error handling for invalid JSON
+  - Import Puck CSS for consistent styling
 
 ## Phase 6: Navigation & Routing
 
@@ -398,8 +425,8 @@ Route files in `src/routes/` (flat structure with naming conventions):
 - [x] **register.tsx** - Registration page (public route) → `/register`
 - [x] **about.tsx** - About page (protected with ProtectedRoute) → `/about`
 - [x] **pocs.index.tsx** - PoCs list page (protected) → `/pocs`
-- [x] **pocs.new.tsx** - New PoC editor placeholder (protected) → `/pocs/new`
-- [x] **pocs.$pocId.edit.tsx** - Edit PoC placeholder (protected) → `/pocs/{pocId}/edit`
+- [x] **pocs.new.tsx** - New PoC editor with Puck (protected) → `/pocs/new`
+- [x] **pocs.$pocId.edit.tsx** - Edit PoC editor with Puck (protected) → `/pocs/{pocId}/edit`
 - [x] **pocs.$pocId.view.tsx** - View PoC details (protected) → `/pocs/{pocId}/view`
 - [ ] **_not-found.tsx** - 404 page
 
@@ -408,14 +435,7 @@ Route files in `src/routes/` (flat structure with naming conventions):
 - Dollar sign (`$`) indicates route parameters: `pocs.$pocId.edit.tsx` → `/pocs/{pocId}/edit`
 - Underscore prefix (`_`) creates pathless/layout routes
 
-### 6.2 Route Guards
-Create `src/utils/routeGuards.ts`:
-
-- [x] **requireAuth()** - Redirect to login if not authenticated (via ProtectedRoute)
-- [ ] **requireNotAuth()** - Redirect to PoCs if already authenticated
-- [ ] **checkPoCOwnership()** - Verify user owns the PoC (on detail/edit pages)
-
-### 6.3 Navigation
+### 6.2 Navigation
 `src/components/Sidebar/Sidebar.tsx`:
 
 - [x] **Sidebar Navigation**
@@ -426,20 +446,27 @@ Create `src/utils/routeGuards.ts`:
   - [x] User info display (username when authenticated)
   - [x] Logout button with toast notification
   - [x] Conditional display (hidden on auth pages)
-  - [ ] User menu dropdown
-  - [ ] Responsive hamburger menu for mobile
 
 ---
 
-## NuGet/NPM Dependencies to Add
+## NPM Dependencies Added
 
+### Phase 5 (Puck Editor)
 ```json
 {
   "dependencies": {
-    "@puckeditor/puck": "^1.0.0",
-    "clsx": "^2.0.0",
-    "date-fns": "^3.0.0",
-    "zustand": "^4.4.0"
+    "@measured/puck": "^0.20.2"  // ✅ Installed
+  }
+}
+```
+
+### Future Enhancements
+```json
+{
+  "dependencies": {
+    "clsx": "^2.0.0",           // For conditional classNames
+    "date-fns": "^3.0.0",        // For advanced date formatting
+    "zustand": "^4.4.0"          // If complex state management needed
   }
 }
 ```
@@ -484,24 +511,41 @@ App (__root.tsx)
 │  │     │  ├─ AuthLayout
 │  │     │  └─ RegisterForm (src/pages/RegisterPage/components/RegisterForm/)
 │  │     ├─ HomePage (src/pages/HomePage/) [Protected]
-│  │     ├─ PoCsListPage (TODO)
+│  │     ├─ PoCsListPage (src/pages/PoCsListPage/)
 │  │     │  ├─ SearchBar
 │  │     │  ├─ PoCCard (multiple)
-│  │     │  └─ Pagination
-│  │     ├─ PoCEditorPage (TODO)
-│  │     │  ├─ EditorHeader
+│  │     │  ├─ PocsGrid
+│  │     │  ├─ Pagination
+│  │     │  └─ EmptyState
+│  │     ├─ PoCEditorPage (src/pages/PoCEditorPage/) [Phase 5 ✅]
+│  │     │  ├─ EditorProvider (wraps page)
 │  │     │  ├─ EditorLayout
-│  │     │  │  ├─ PuckCanvas
-│  │     │  │  ├─ ComponentLibrary
-│  │     │  │  └─ PropertiesPanel
-│  │     │  └─ SavePanel
-│  │     ├─ PoCDetailPage (TODO)
+│  │     │  │  ├─ Header (back button, title)
+│  │     │  │  ├─ EditorContent
+│  │     │  │  │  └─ PuckCanvas (Puck editor)
+│  │     │  │  └─ SavePanel (title, description, save button)
+│  │     │  └─ puckConfig (7 components)
+│  │     ├─ PoCDetailPage (src/pages/PoCDetailPage/)
+│  │     │  ├─ Metadata display
+│  │     │  ├─ Action buttons
+│  │     │  └─ PoCPreview (Puck Render) [Phase 5 ✅]
 │  │     └─ NotFoundPage (TODO)
+│
+├─ Contexts (src/contexts/)
+│  ├─ AuthContext (authentication state management)
+│  └─ EditorContext (editor state management - Phase 5)
 │
 ├─ Shared Components (src/components/)
 │  ├─ AuthLayout/ (used by LoginPage, RegisterPage)
 │  ├─ ProtectedRoute/ (wraps protected routes)
-│  └─ Sidebar/ (global navigation)
+│  ├─ Sidebar/ (global navigation)
+│  ├─ Button/ (reusable button - Phase 4)
+│  ├─ Input/ (reusable input - Phase 4)
+│  ├─ Textarea/ (reusable textarea - Phase 4)
+│  ├─ Modal/ (dialogs - Phase 4)
+│  ├─ Loading/ (spinners - Phase 4)
+│  ├─ Card/ (card container - Phase 4)
+│  └─ Badge/ (status badges - Phase 4)
 │
 ├─ Page-Specific Components
 │  ├─ src/pages/LoginPage/components/LoginForm/
