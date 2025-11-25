@@ -1,4 +1,4 @@
-namespace AttendanceReport.Backend.Infrastructure.Services;
+namespace PoCDesigner.Backend.Infrastructure.Services;
 
 /// <summary>
 /// Interface for authentication operations including password hashing and JWT token generation.

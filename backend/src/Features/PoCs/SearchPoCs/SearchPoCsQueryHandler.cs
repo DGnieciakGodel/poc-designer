@@ -1,9 +1,9 @@
-using AttendanceReport.Backend.Infrastructure.Data;
-using AttendanceReport.Backend.Shared;
+using PoCDesigner.Backend.Infrastructure.Data;
+using PoCDesigner.Backend.Shared;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
 
-namespace AttendanceReport.Backend.Features.PoCs.SearchPoCs;
+namespace PoCDesigner.Backend.Features.PoCs.SearchPoCs;
 
 /// <summary>
 /// Handles searching PoCs by title and description.

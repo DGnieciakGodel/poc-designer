@@ -1,7 +1,7 @@
-using AttendanceReport.Backend.Shared;
+using PoCDesigner.Backend.Shared;
 using MediatR;
 
-namespace AttendanceReport.Backend.Features.PoCs.DuplicatePoC;
+namespace PoCDesigner.Backend.Features.PoCs.DuplicatePoC;
 
 /// <summary>
 /// Command to duplicate an existing PoC.

@@ -1,10 +1,10 @@
-namespace AttendanceReport.Backend.Infrastructure.Services.Dtos;
+namespace PoCDesigner.Backend.Infrastructure.Services.Dtos;
 
 /// <summary>
 /// Data transfer object for the complete attendance report.
 /// Represents the parsed content of an attendance CSV file.
 /// </summary>
-public class AttendanceReportDto
+public class PoCDesignerDto
 {
     /// <summary>
     /// The summary information of the meeting.

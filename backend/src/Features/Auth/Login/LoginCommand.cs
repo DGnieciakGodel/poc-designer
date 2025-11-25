@@ -1,7 +1,7 @@
 using MediatR;
-using AttendanceReport.Backend.Shared;
+using PoCDesigner.Backend.Shared;
 
-namespace AttendanceReport.Backend.Features.Auth.Login;
+namespace PoCDesigner.Backend.Features.Auth.Login;
 
 /// <summary>
 /// Command to authenticate a user and obtain a JWT token.

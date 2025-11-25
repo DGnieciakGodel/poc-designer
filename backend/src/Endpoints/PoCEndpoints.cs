@@ -1,14 +1,14 @@
-using AttendanceReport.Backend.Features.PoCs.CreatePoC;
-using AttendanceReport.Backend.Features.PoCs.DeletePoC;
-using AttendanceReport.Backend.Features.PoCs.DuplicatePoC;
-using AttendanceReport.Backend.Features.PoCs.GetPoCById;
-using AttendanceReport.Backend.Features.PoCs.GetUserPoCs;
-using AttendanceReport.Backend.Features.PoCs.SearchPoCs;
-using AttendanceReport.Backend.Features.PoCs.UpdatePoC;
-using AttendanceReport.Backend.Shared;
+using PoCDesigner.Backend.Features.PoCs.CreatePoC;
+using PoCDesigner.Backend.Features.PoCs.DeletePoC;
+using PoCDesigner.Backend.Features.PoCs.DuplicatePoC;
+using PoCDesigner.Backend.Features.PoCs.GetPoCById;
+using PoCDesigner.Backend.Features.PoCs.GetUserPoCs;
+using PoCDesigner.Backend.Features.PoCs.SearchPoCs;
+using PoCDesigner.Backend.Features.PoCs.UpdatePoC;
+using PoCDesigner.Backend.Shared;
 using MediatR;
 
-namespace AttendanceReport.Backend.Endpoints;
+namespace PoCDesigner.Backend.Endpoints;
 
 /// <summary>
 /// PoC (Proof of Concept) management endpoints for CRUD operations.

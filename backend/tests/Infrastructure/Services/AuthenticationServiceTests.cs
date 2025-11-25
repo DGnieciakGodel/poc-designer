@@ -1,7 +1,7 @@
-using AttendanceReport.Backend.Infrastructure.Services;
+using PoCDesigner.Backend.Infrastructure.Services;
 using Microsoft.Extensions.Configuration;
 
-namespace AttendanceReport.Backend.Tests.Infrastructure.Services;
+namespace PoCDesigner.Backend.Tests.Infrastructure.Services;
 
 /// <summary>
 /// Tests for AuthenticationService covering password hashing, verification, and JWT token generation.

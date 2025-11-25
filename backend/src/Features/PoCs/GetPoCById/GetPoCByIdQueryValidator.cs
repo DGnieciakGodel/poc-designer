@@ -1,6 +1,6 @@
 using FluentValidation;
 
-namespace AttendanceReport.Backend.Features.PoCs.GetPoCById;
+namespace PoCDesigner.Backend.Features.PoCs.GetPoCById;
 
 /// <summary>
 /// Validates the GetPoCByIdQuery to ensure valid IDs are provided.

@@ -1,9 +1,9 @@
-using AttendanceReport.Backend.Infrastructure.Data;
-using AttendanceReport.Backend.Shared;
+using PoCDesigner.Backend.Infrastructure.Data;
+using PoCDesigner.Backend.Shared;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
 
-namespace AttendanceReport.Backend.Features.PoCs.UpdatePoC;
+namespace PoCDesigner.Backend.Features.PoCs.UpdatePoC;
 
 /// <summary>
 /// Handles updating an existing PoC design with ownership verification.

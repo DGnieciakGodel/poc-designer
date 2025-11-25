@@ -4,7 +4,7 @@ using System.IdentityModel.Tokens.Jwt;
 using Microsoft.IdentityModel.Tokens;
 using System.Security.Claims;
 
-namespace AttendanceReport.Backend.Infrastructure.Services;
+namespace PoCDesigner.Backend.Infrastructure.Services;
 
 /// <summary>
 /// Provides authentication services including password hashing/verification and JWT token generation.

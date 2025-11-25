@@ -1,9 +1,9 @@
-using AttendanceReport.Backend.Infrastructure.Data;
-using AttendanceReport.Backend.Shared;
+using PoCDesigner.Backend.Infrastructure.Data;
+using PoCDesigner.Backend.Shared;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
 
-namespace AttendanceReport.Backend.Features.PoCs.GetUserPoCs;
+namespace PoCDesigner.Backend.Features.PoCs.GetUserPoCs;
 
 /// <summary>
 /// Handles retrieval of a paginated list of PoCs for the specified user.

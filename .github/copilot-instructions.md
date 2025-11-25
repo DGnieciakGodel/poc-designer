@@ -1,4 +1,4 @@
-# AttendanceReport - AI Coding Instructions
+# PoCDesigner - AI Coding Instructions
 
 ## Project Architecture
 

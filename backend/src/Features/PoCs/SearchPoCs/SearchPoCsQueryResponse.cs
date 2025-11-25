@@ -1,4 +1,4 @@
-namespace AttendanceReport.Backend.Features.PoCs.SearchPoCs;
+namespace PoCDesigner.Backend.Features.PoCs.SearchPoCs;
 
 /// <summary>
 /// Response containing search results for PoCs.

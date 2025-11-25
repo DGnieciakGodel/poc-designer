@@ -1,7 +1,7 @@
 using FluentValidation;
 using MediatR;
 
-namespace AttendanceReport.Backend.Shared;
+namespace PoCDesigner.Backend.Shared;
 
 /// <summary>
 /// MediatR pipeline behavior that validates requests using FluentValidation.

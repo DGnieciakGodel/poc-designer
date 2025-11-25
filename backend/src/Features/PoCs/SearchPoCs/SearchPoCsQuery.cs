@@ -1,7 +1,7 @@
-using AttendanceReport.Backend.Shared;
+using PoCDesigner.Backend.Shared;
 using MediatR;
 
-namespace AttendanceReport.Backend.Features.PoCs.SearchPoCs;
+namespace PoCDesigner.Backend.Features.PoCs.SearchPoCs;
 
 /// <summary>
 /// Query to search PoCs by title and description.

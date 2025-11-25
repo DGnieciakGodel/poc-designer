@@ -1,6 +1,6 @@
 using FluentValidation;
 
-namespace AttendanceReport.Backend.Features.Auth.Login;
+namespace PoCDesigner.Backend.Features.Auth.Login;
 
 /// <summary>
 /// Validator for LoginCommand.

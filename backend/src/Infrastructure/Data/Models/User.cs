@@ -1,4 +1,4 @@
-namespace AttendanceReport.Backend.Infrastructure.Data.Models;
+namespace PoCDesigner.Backend.Infrastructure.Data.Models;
 
 /// <summary>
 /// Represents a user in the system.

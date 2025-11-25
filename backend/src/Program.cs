@@ -1,7 +1,7 @@
-using AttendanceReport.Backend.Endpoints;
-using AttendanceReport.Backend.Infrastructure.Data;
-using AttendanceReport.Backend.Infrastructure.Services;
-using AttendanceReport.Backend.Shared;
+using PoCDesigner.Backend.Endpoints;
+using PoCDesigner.Backend.Infrastructure.Data;
+using PoCDesigner.Backend.Infrastructure.Services;
+using PoCDesigner.Backend.Shared;
 using FluentValidation;
 using MediatR;
 using Microsoft.AspNetCore.Authentication.JwtBearer;

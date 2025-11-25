@@ -1,6 +1,6 @@
 using FluentValidation;
 
-namespace AttendanceReport.Backend.Features.Auth.GetCurrentUser;
+namespace PoCDesigner.Backend.Features.Auth.GetCurrentUser;
 
 /// <summary>
 /// Validator for GetCurrentUserQuery.

@@ -1,6 +1,6 @@
 using FluentValidation;
 
-namespace AttendanceReport.Backend.Features.PoCs.CreatePoC;
+namespace PoCDesigner.Backend.Features.PoCs.CreatePoC;
 
 /// <summary>
 /// Validates the CreatePoCCommand to ensure all required fields are present and valid.

@@ -1,9 +1,9 @@
-using AttendanceReport.Backend.Infrastructure.Data;
-using AttendanceReport.Backend.Shared;
+using PoCDesigner.Backend.Infrastructure.Data;
+using PoCDesigner.Backend.Shared;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
 
-namespace AttendanceReport.Backend.Features.PoCs.GetPoCById;
+namespace PoCDesigner.Backend.Features.PoCs.GetPoCById;
 
 /// <summary>
 /// Handles retrieval of a specific PoC by ID with ownership verification.

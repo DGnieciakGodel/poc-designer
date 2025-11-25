@@ -1,7 +1,7 @@
 using MediatR;
-using AttendanceReport.Backend.Shared;
+using PoCDesigner.Backend.Shared;
 
-namespace AttendanceReport.Backend.Features.Auth.RegisterUser;
+namespace PoCDesigner.Backend.Features.Auth.RegisterUser;
 
 /// <summary>
 /// Command to register a new user account.

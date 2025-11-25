@@ -1,4 +1,4 @@
-namespace AttendanceReport.Backend.Features.Auth.RegisterUser;
+namespace PoCDesigner.Backend.Features.Auth.RegisterUser;
 
 /// <summary>
 /// Response DTO for successful user registration.

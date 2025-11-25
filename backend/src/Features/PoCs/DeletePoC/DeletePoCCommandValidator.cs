@@ -1,6 +1,6 @@
 using FluentValidation;
 
-namespace AttendanceReport.Backend.Features.PoCs.DeletePoC;
+namespace PoCDesigner.Backend.Features.PoCs.DeletePoC;
 
 /// <summary>
 /// Validates the DeletePoCCommand to ensure valid IDs are provided.

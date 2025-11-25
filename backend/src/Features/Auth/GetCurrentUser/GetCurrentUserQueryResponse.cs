@@ -1,4 +1,4 @@
-namespace AttendanceReport.Backend.Features.Auth.GetCurrentUser;
+namespace PoCDesigner.Backend.Features.Auth.GetCurrentUser;
 
 /// <summary>
 /// Response DTO containing the current authenticated user's information.

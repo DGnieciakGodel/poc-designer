@@ -1,6 +1,6 @@
 using FluentValidation;
 
-namespace AttendanceReport.Backend.Features.PoCs.GetUserPoCs;
+namespace PoCDesigner.Backend.Features.PoCs.GetUserPoCs;
 
 /// <summary>
 /// Validates the GetUserPoCsQuery to ensure pagination parameters are valid.

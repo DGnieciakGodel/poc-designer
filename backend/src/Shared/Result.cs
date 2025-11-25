@@ -1,4 +1,4 @@
-namespace AttendanceReport.Backend.Shared;
+namespace PoCDesigner.Backend.Shared;
 
 /// <summary>
 /// Represents problem details as defined in RFC 7807.

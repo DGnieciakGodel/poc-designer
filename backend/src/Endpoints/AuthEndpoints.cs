@@ -1,11 +1,11 @@
-using AttendanceReport.Backend.Features.Auth.GetCurrentUser;
-using AttendanceReport.Backend.Features.Auth.Login;
-using AttendanceReport.Backend.Features.Auth.RegisterUser;
-using AttendanceReport.Backend.Shared;
+using PoCDesigner.Backend.Features.Auth.GetCurrentUser;
+using PoCDesigner.Backend.Features.Auth.Login;
+using PoCDesigner.Backend.Features.Auth.RegisterUser;
+using PoCDesigner.Backend.Shared;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
 
-namespace AttendanceReport.Backend.Endpoints;
+namespace PoCDesigner.Backend.Endpoints;
 
 /// <summary>
 /// Authentication endpoints for user registration, login, and getting current user info.

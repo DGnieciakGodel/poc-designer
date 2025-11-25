@@ -1,4 +1,4 @@
-# Result Pattern in AttendanceReport Backend
+# Result Pattern in PoCDesigner Backend
 
 ## Overview
 This backend uses the Result pattern to standardize API responses and error handling. All MediatR handlers and endpoints return a `Result<T>` type, which encapsulates either a successful response or a failure with detailed problem information.

@@ -113,10 +113,10 @@ For comprehensive endpoint documentation including request/response examples, au
 
 2. **Create Command** (`DuplicatePoCCommand.cs`):
    ```csharp
-   using AttendanceReport.Backend.Shared;
+   using PoCDesigner.Backend.Shared;
    using MediatR;
 
-   namespace AttendanceReport.Backend.Features.PoCs.DuplicatePoC;
+   namespace PoCDesigner.Backend.Features.PoCs.DuplicatePoC;
 
    public sealed record DuplicatePoCCommand(
        int SourcePoCId,
@@ -127,7 +127,7 @@ For comprehensive endpoint documentation including request/response examples, au
 
 3. **Create Response** (`DuplicatePoCCommandResponse.cs`):
    ```csharp
-   namespace AttendanceReport.Backend.Features.PoCs.DuplicatePoC;
+   namespace PoCDesigner.Backend.Features.PoCs.DuplicatePoC;
 
    public sealed record DuplicatePoCCommandResponse(
        int Id,
@@ -138,13 +138,13 @@ For comprehensive endpoint documentation including request/response examples, au
 
 4. **Create Handler** (`DuplicatePoCCommandHandler.cs`):
    ```csharp
-   using AttendanceReport.Backend.Infrastructure.Data;
-   using AttendanceReport.Backend.Infrastructure.Data.Models;
-   using AttendanceReport.Backend.Shared;
+   using PoCDesigner.Backend.Infrastructure.Data;
+   using PoCDesigner.Backend.Infrastructure.Data.Models;
+   using PoCDesigner.Backend.Shared;
    using MediatR;
    using Microsoft.EntityFrameworkCore;
 
-   namespace AttendanceReport.Backend.Features.PoCs.DuplicatePoC;
+   namespace PoCDesigner.Backend.Features.PoCs.DuplicatePoC;
 
    public sealed class DuplicatePoCCommandHandler : IRequestHandler<DuplicatePoCCommand, Result<DuplicatePoCCommandResponse>>
    {
@@ -205,7 +205,7 @@ For comprehensive endpoint documentation including request/response examples, au
    ```csharp
    using FluentValidation;
 
-   namespace AttendanceReport.Backend.Features.PoCs.DuplicatePoC;
+   namespace PoCDesigner.Backend.Features.PoCs.DuplicatePoC;
 
    public sealed class DuplicatePoCCommandValidator : AbstractValidator<DuplicatePoCCommand>
    {

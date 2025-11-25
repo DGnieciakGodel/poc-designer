@@ -1,4 +1,4 @@
-namespace AttendanceReport.Backend.Features.PoCs.UpdatePoC;
+namespace PoCDesigner.Backend.Features.PoCs.UpdatePoC;
 
 /// <summary>
 /// Response returned after successfully updating a PoC.

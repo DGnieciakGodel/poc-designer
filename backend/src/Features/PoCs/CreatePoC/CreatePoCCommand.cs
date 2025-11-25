@@ -1,7 +1,7 @@
-using AttendanceReport.Backend.Shared;
+using PoCDesigner.Backend.Shared;
 using MediatR;
 
-namespace AttendanceReport.Backend.Features.PoCs.CreatePoC;
+namespace PoCDesigner.Backend.Features.PoCs.CreatePoC;
 
 /// <summary>
 /// Command to create a new PoC design for the authenticated user.

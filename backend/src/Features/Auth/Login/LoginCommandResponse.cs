@@ -1,4 +1,4 @@
-namespace AttendanceReport.Backend.Features.Auth.Login;
+namespace PoCDesigner.Backend.Features.Auth.Login;
 
 /// <summary>
 /// Response DTO for successful login containing JWT token and user info.

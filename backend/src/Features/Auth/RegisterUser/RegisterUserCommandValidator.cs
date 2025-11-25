@@ -1,6 +1,6 @@
 using FluentValidation;
 
-namespace AttendanceReport.Backend.Features.Auth.RegisterUser;
+namespace PoCDesigner.Backend.Features.Auth.RegisterUser;
 
 /// <summary>
 /// Validator for RegisterUserCommand.

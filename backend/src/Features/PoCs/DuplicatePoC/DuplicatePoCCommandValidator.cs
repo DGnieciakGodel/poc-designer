@@ -1,6 +1,6 @@
 using FluentValidation;
 
-namespace AttendanceReport.Backend.Features.PoCs.DuplicatePoC;
+namespace PoCDesigner.Backend.Features.PoCs.DuplicatePoC;
 
 /// <summary>
 /// Validator for DuplicatePoCCommand.

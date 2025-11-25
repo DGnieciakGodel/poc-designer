@@ -1,7 +1,7 @@
 using MediatR;
-using AttendanceReport.Backend.Shared;
+using PoCDesigner.Backend.Shared;
 
-namespace AttendanceReport.Backend.Features.Auth.GetCurrentUser;
+namespace PoCDesigner.Backend.Features.Auth.GetCurrentUser;
 
 /// <summary>
 /// Query to retrieve the current authenticated user's information.

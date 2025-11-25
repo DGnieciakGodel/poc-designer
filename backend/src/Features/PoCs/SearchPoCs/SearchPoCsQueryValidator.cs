@@ -1,6 +1,6 @@
 using FluentValidation;
 
-namespace AttendanceReport.Backend.Features.PoCs.SearchPoCs;
+namespace PoCDesigner.Backend.Features.PoCs.SearchPoCs;
 
 /// <summary>
 /// Validator for SearchPoCsQuery.

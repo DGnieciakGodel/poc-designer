@@ -1,4 +1,4 @@
-namespace AttendanceReport.Backend.Infrastructure.Services.Dtos;
+namespace PoCDesigner.Backend.Infrastructure.Services.Dtos;
 
 /// <summary>
 /// Data transfer object for in-meeting activities (join/leave events).

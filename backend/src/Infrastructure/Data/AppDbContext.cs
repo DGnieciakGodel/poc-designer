@@ -1,7 +1,7 @@
-using AttendanceReport.Backend.Infrastructure.Data.Models;
+using PoCDesigner.Backend.Infrastructure.Data.Models;
 using Microsoft.EntityFrameworkCore;
 
-namespace AttendanceReport.Backend.Infrastructure.Data;
+namespace PoCDesigner.Backend.Infrastructure.Data;
 
 /// <summary>
 /// Entity Framework Core DbContext for the PoC Designer application.

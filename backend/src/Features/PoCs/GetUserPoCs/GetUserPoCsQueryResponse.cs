@@ -1,4 +1,4 @@
-namespace AttendanceReport.Backend.Features.PoCs.GetUserPoCs;
+namespace PoCDesigner.Backend.Features.PoCs.GetUserPoCs;
 
 /// <summary>
 /// Response containing a paginated list of PoCs without full content.

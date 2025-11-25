@@ -1,7 +1,7 @@
-using AttendanceReport.Backend.Shared;
+using PoCDesigner.Backend.Shared;
 using MediatR;
 
-namespace AttendanceReport.Backend.Features.PoCs.UpdatePoC;
+namespace PoCDesigner.Backend.Features.PoCs.UpdatePoC;
 
 /// <summary>
 /// Command to update an existing PoC design.

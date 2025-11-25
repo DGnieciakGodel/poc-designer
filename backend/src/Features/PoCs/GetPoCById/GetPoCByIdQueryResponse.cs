@@ -1,4 +1,4 @@
-namespace AttendanceReport.Backend.Features.PoCs.GetPoCById;
+namespace PoCDesigner.Backend.Features.PoCs.GetPoCById;
 
 /// <summary>
 /// Response containing full PoC details including the design content.

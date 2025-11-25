@@ -1,7 +1,7 @@
-using AttendanceReport.Backend.Shared;
+using PoCDesigner.Backend.Shared;
 using MediatR;
 
-namespace AttendanceReport.Backend.Features.PoCs.DeletePoC;
+namespace PoCDesigner.Backend.Features.PoCs.DeletePoC;
 
 /// <summary>
 /// Command to delete an existing PoC design.

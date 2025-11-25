@@ -1,10 +1,10 @@
-using AttendanceReport.Backend.Infrastructure.Data;
-using AttendanceReport.Backend.Infrastructure.Data.Models;
-using AttendanceReport.Backend.Shared;
+using PoCDesigner.Backend.Infrastructure.Data;
+using PoCDesigner.Backend.Infrastructure.Data.Models;
+using PoCDesigner.Backend.Shared;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
 
-namespace AttendanceReport.Backend.Features.PoCs.DuplicatePoC;
+namespace PoCDesigner.Backend.Features.PoCs.DuplicatePoC;
 
 /// <summary>
 /// Handles duplicating an existing PoC with ownership verification.

@@ -1,8 +1,8 @@
-using AttendanceReport.Backend.Infrastructure.Data;
-using AttendanceReport.Backend.Shared;
+using PoCDesigner.Backend.Infrastructure.Data;
+using PoCDesigner.Backend.Shared;
 using MediatR;
 
-namespace AttendanceReport.Backend.Features.Auth.GetCurrentUser;
+namespace PoCDesigner.Backend.Features.Auth.GetCurrentUser;
 
 /// <summary>
 /// Handler for GetCurrentUserQuery.

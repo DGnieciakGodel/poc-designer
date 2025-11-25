@@ -1,4 +1,4 @@
-namespace AttendanceReport.Backend.Features.PoCs.DuplicatePoC;
+namespace PoCDesigner.Backend.Features.PoCs.DuplicatePoC;
 
 /// <summary>
 /// Response returned after successfully duplicating a PoC.

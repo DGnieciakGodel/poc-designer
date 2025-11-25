@@ -1,7 +1,7 @@
-using AttendanceReport.Backend.Shared;
+using PoCDesigner.Backend.Shared;
 using MediatR;
 
-namespace AttendanceReport.Backend.Features.PoCs.GetPoCById;
+namespace PoCDesigner.Backend.Features.PoCs.GetPoCById;
 
 /// <summary>
 /// Query to retrieve a specific PoC by its ID.

@@ -1,4 +1,4 @@
-namespace AttendanceReport.Backend.Features.PoCs.CreatePoC;
+namespace PoCDesigner.Backend.Features.PoCs.CreatePoC;
 
 /// <summary>
 /// Response returned after successfully creating a PoC.

@@ -1,10 +1,10 @@
-using AttendanceReport.Backend.Infrastructure.Data;
-using AttendanceReport.Backend.Infrastructure.Data.Models;
-using AttendanceReport.Backend.Infrastructure.Services;
-using AttendanceReport.Backend.Shared;
+using PoCDesigner.Backend.Infrastructure.Data;
+using PoCDesigner.Backend.Infrastructure.Data.Models;
+using PoCDesigner.Backend.Infrastructure.Services;
+using PoCDesigner.Backend.Shared;
 using MediatR;
 
-namespace AttendanceReport.Backend.Features.Auth.RegisterUser;
+namespace PoCDesigner.Backend.Features.Auth.RegisterUser;
 
 /// <summary>
 /// Handler for RegisterUserCommand.

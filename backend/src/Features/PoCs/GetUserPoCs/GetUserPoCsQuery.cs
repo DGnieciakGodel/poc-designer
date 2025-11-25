@@ -1,7 +1,7 @@
-using AttendanceReport.Backend.Shared;
+using PoCDesigner.Backend.Shared;
 using MediatR;
 
-namespace AttendanceReport.Backend.Features.PoCs.GetUserPoCs;
+namespace PoCDesigner.Backend.Features.PoCs.GetUserPoCs;
 
 /// <summary>
 /// Query to retrieve a paginated list of PoCs owned by the authenticated user.
