@@ -449,30 +449,6 @@ Route files in `src/routes/` (flat structure with naming conventions):
 
 ---
 
-## NPM Dependencies Added
-
-### Phase 5 (Puck Editor)
-```json
-{
-  "dependencies": {
-    "@measured/puck": "^0.20.2"  // ✅ Installed
-  }
-}
-```
-
-### Future Enhancements
-```json
-{
-  "dependencies": {
-    "clsx": "^2.0.0",           // For conditional classNames
-    "date-fns": "^3.0.0",        // For advanced date formatting
-    "zustand": "^4.4.0"          // If complex state management needed
-  }
-}
-```
-
----
-
 ## API Integration Points
 
 ### Authentication Endpoints
@@ -491,65 +467,6 @@ PUT /api/pocs/{id} → PoCResponse
 DELETE /api/pocs/{id} → 204 No Content
 GET /api/pocs/search?q=... → PoCsListResponse
 POST /api/pocs/{id}/duplicate → PoCResponse
-```
-
----
-
-## Component Hierarchy
-
-```
-App (__root.tsx)
-├─ AuthProvider (wraps entire app)
-│  ├─ RootLayout
-│  │  ├─ Sidebar (src/components/Sidebar/)
-│  │  └─ Outlet (child routes)
-│  │     ├─ HomePage (index.tsx) [Protected]
-│  │     ├─ LoginPage (src/pages/LoginPage/)
-│  │     │  ├─ AuthLayout (src/components/AuthLayout/)
-│  │     │  └─ LoginForm (src/pages/LoginPage/components/LoginForm/)
-│  │     ├─ RegisterPage (src/pages/RegisterPage/)
-│  │     │  ├─ AuthLayout
-│  │     │  └─ RegisterForm (src/pages/RegisterPage/components/RegisterForm/)
-│  │     ├─ HomePage (src/pages/HomePage/) [Protected]
-│  │     ├─ PoCsListPage (src/pages/PoCsListPage/)
-│  │     │  ├─ SearchBar
-│  │     │  ├─ PoCCard (multiple)
-│  │     │  ├─ PocsGrid
-│  │     │  ├─ Pagination
-│  │     │  └─ EmptyState
-│  │     ├─ PoCEditorPage (src/pages/PoCEditorPage/) [Phase 5 ✅]
-│  │     │  ├─ EditorProvider (wraps page)
-│  │     │  ├─ EditorLayout
-│  │     │  │  ├─ Header (back button, title)
-│  │     │  │  ├─ EditorContent
-│  │     │  │  │  └─ PuckCanvas (Puck editor)
-│  │     │  │  └─ SavePanel (title, description, save button)
-│  │     │  └─ puckConfig (7 components)
-│  │     ├─ PoCDetailPage (src/pages/PoCDetailPage/)
-│  │     │  ├─ Metadata display
-│  │     │  ├─ Action buttons
-│  │     │  └─ PoCPreview (Puck Render) [Phase 5 ✅]
-│  │     └─ NotFoundPage (TODO)
-│
-├─ Contexts (src/contexts/)
-│  ├─ AuthContext (authentication state management)
-│  └─ EditorContext (editor state management - Phase 5)
-│
-├─ Shared Components (src/components/)
-│  ├─ AuthLayout/ (used by LoginPage, RegisterPage)
-│  ├─ ProtectedRoute/ (wraps protected routes)
-│  ├─ Sidebar/ (global navigation)
-│  ├─ Button/ (reusable button - Phase 4)
-│  ├─ Input/ (reusable input - Phase 4)
-│  ├─ Textarea/ (reusable textarea - Phase 4)
-│  ├─ Modal/ (dialogs - Phase 4)
-│  ├─ Loading/ (spinners - Phase 4)
-│  ├─ Card/ (card container - Phase 4)
-│  └─ Badge/ (status badges - Phase 4)
-│
-├─ Page-Specific Components
-│  ├─ src/pages/LoginPage/components/LoginForm/
-│  └─ src/pages/RegisterPage/components/RegisterForm/
 ```
 
 **Directory Structure Pattern:**

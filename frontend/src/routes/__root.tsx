@@ -1,5 +1,5 @@
 import { createRootRoute, Outlet } from '@tanstack/react-router'
-import { TanStackRouterDevtools } from '@tanstack/react-router-devtools'
+// import { TanStackRouterDevtools } from '@tanstack/react-router-devtools'
 import { Toaster } from 'sonner'
 import { AuthProvider } from '../contexts/AuthContext'
 import { Sidebar } from '../components/Sidebar/Sidebar'
@@ -15,7 +15,7 @@ function RootLayout() {
           <Outlet />
         </main>
         <Toaster position="bottom-right" richColors closeButton />
-        <TanStackRouterDevtools />
+        {/* <TanStackRouterDevtools /> */}
       </div>
     </AuthProvider>
   )

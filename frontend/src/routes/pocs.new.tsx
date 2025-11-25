@@ -1,25 +1,15 @@
-import { createFileRoute, Navigate } from '@tanstack/react-router'
-import { useAuth } from '../contexts/AuthContext'
+import { createFileRoute } from '@tanstack/react-router'
+import { ProtectedRoute } from '../components/ProtectedRoute/ProtectedRoute'
 import { PoCEditorPage } from '../pages/PoCEditorPage/PoCEditorPage'
+
+function NewPoCRoute() {
+  return (
+    <ProtectedRoute>
+      <PoCEditorPage mode="create" />
+    </ProtectedRoute>
+  )
+}
 
 export const Route = createFileRoute('/pocs/new')({
   component: NewPoCRoute,
 })
-
-function NewPoCRoute() {
-  const { isAuthenticated, isLoading } = useAuth()
-
-  if (isLoading) {
-    return (
-      <div style={{ padding: '2rem', textAlign: 'center' }}>
-        <p>Loading...</p>
-      </div>
-    )
-  }
-
-  if (!isAuthenticated) {
-    return <Navigate to="/login" />
-  }
-
-  return <PoCEditorPage mode="create" />
-}
