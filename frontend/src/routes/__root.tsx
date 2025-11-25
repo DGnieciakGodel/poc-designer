@@ -3,6 +3,7 @@ import { TanStackRouterDevtools } from '@tanstack/react-router-devtools'
 import { Toaster } from 'sonner'
 import { AuthProvider } from '../contexts/AuthContext'
 import { Sidebar } from '../components/Sidebar/Sidebar'
+import { NotFoundPage } from '../pages/NotFoundPage/NotFoundPage'
 import './root.css'
 
 function RootLayout() {
@@ -22,4 +23,5 @@ function RootLayout() {
 
 export const Route = createRootRoute({
   component: RootLayout,
+  notFoundComponent: NotFoundPage,
 })

@@ -428,7 +428,7 @@ Route files in `src/routes/` (flat structure with naming conventions):
 - [x] **pocs.new.tsx** - New PoC editor with Puck (protected) → `/pocs/new`
 - [x] **pocs.$pocId.edit.tsx** - Edit PoC editor with Puck (protected) → `/pocs/{pocId}/edit`
 - [x] **pocs.$pocId.view.tsx** - View PoC details (protected) → `/pocs/{pocId}/view`
-- [ ] **_not-found.tsx** - 404 page
+- [x] **__root.tsx** - Updated with `notFoundComponent` to handle 404 errors
 
 **TanStack Router File Naming Convention:**
 - Dot notation (`.`) creates nested routes: `pocs.index.tsx` → `/pocs`

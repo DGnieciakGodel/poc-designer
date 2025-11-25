@@ -95,7 +95,17 @@ frontend/
 │   │   │   ├── PoCDetailPage.css
 │   │   │   └── components/
 │   │   │       └── PoCPreview/
-│   │   └── PoCEditorPage/      # PoC editor with Puck (Phase 5)
+│   │   ├── PoCEditorPage/      # PoC editor with Puck (Phase 5)
+│   │   │   ├── PoCEditorPage.tsx
+│   │   │   ├── PoCEditorPage.css
+│   │   │   └── components/
+│   │   │       ├── EditorContent/
+│   │   │       ├── EditorLayout/
+│   │   │       ├── SavePanel/
+│   │   │       ├── PuckCanvas/
+│   │   │       ├── puckConfig.tsx
+│   │   │       └── README.md
+│   │   └── NotFoundPage/       # 404 error page (Phase 6)
 │   │       ├── PoCEditorPage.tsx
 │   │       ├── PoCEditorPage.css
 │   │       └── components/
@@ -205,6 +215,7 @@ export const pocService = {
 /pocs/{id}/view      → pocs.$pocId.view.tsx (protected, PoC detail page)
 /pocs/new            → pocs.new.tsx (protected, Puck editor - Phase 5 complete)
 /pocs/{id}/edit      → pocs.$pocId.edit.tsx (protected, Puck editor - Phase 5 complete)
+/*                   → NotFoundPage (via notFoundComponent in __root.tsx - Phase 6 complete)
 ```
 
 **Route Protection:**
@@ -797,6 +808,38 @@ Fully functional visual editor with @measured/puck:
 - Export functionality (HTML, React)
 - LocalStorage draft recovery
 - Version history
+
+## Phase 6 Implementation (✅ Complete)
+
+### 404 Not Found Page
+Implemented catch-all route for handling invalid URLs:
+
+**NotFoundPage Component** (`src/pages/NotFoundPage/`):
+- Clean, user-friendly 404 error page
+- Large "404" heading with gradient text effect
+- Clear message: "Page Not Found"
+- Helpful description text
+- Two action buttons:
+  - "Go to Home" (primary) - navigates to root
+  - "Go Back" (secondary) - uses browser history
+- Consistent styling with app theme
+- Fully responsive (mobile and desktop)
+- Uses Button component from Phase 4
+
+**Route Configuration** (`src/routes/__root.tsx`):
+- TanStack Router's `notFoundComponent` property
+- Catches any unmatched routes automatically
+- No authentication required (public route)
+- Maintains consistent app layout with Sidebar
+
+**Design Features:**
+- Renders within main app layout (with Sidebar)
+- White content card with subtle shadow and border
+- Large, bold 404 number with gradient text
+- Clean typography hierarchy
+- Responsive button layout (column on mobile)
+- Smooth animations and transitions
+- Centered content with proper spacing
 
 ## Conventions & Best Practices
 
