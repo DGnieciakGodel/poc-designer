@@ -1,5 +1,7 @@
 import { Link, useLocation, useNavigate } from '@tanstack/react-router'
+import { toast } from 'sonner'
 import { useAuth } from '../../contexts/AuthContext'
+import { Button } from '../Button/Button'
 import './Sidebar.css'
 
 export function Sidebar() {
@@ -75,12 +77,19 @@ export function Sidebar() {
             <span className="user-icon">👤</span>
             <span className="user-name">{user.username}</span>
           </div>
-          <button onClick={() => {
-            logout()
-            navigate({ to: '/login' })
-          }} className="logout-button">
+          <Button 
+            variant="secondary" 
+            fullWidth 
+            onClick={() => {
+              logout()
+              toast.info('Logged out', {
+                description: 'You have been signed out successfully.',
+              })
+              navigate({ to: '/login' })
+            }}
+          >
             Logout
-          </button>
+          </Button>
         </div>
       )}
 

@@ -1,7 +1,10 @@
 import { useState } from 'react'
 import type { FormEvent } from 'react'
 import { Link, useNavigate } from '@tanstack/react-router'
+import { toast } from 'sonner'
 import { useAuth } from '../../../../contexts/AuthContext'
+import { Input } from '../../../../components/Input/Input'
+import { Button } from '../../../../components/Button/Button'
 import './LoginForm.css'
 
 /**
@@ -34,10 +37,17 @@ export function LoginForm() {
 
     try {
       await login({ username, password })
+      toast.success('Welcome back!', {
+        description: 'You have successfully signed in.',
+      })
       // Navigate to home on success
       navigate({ to: '/' })
     } catch (err) {
-      setError('Invalid username or password')
+      const errorMessage = 'Invalid username or password'
+      setError(errorMessage)
+      toast.error('Login failed', {
+        description: errorMessage,
+      })
       console.error('Login error:', err)
     } finally {
       setIsLoading(false)
@@ -54,41 +64,33 @@ export function LoginForm() {
         </div>
       )}
 
-      <div className="auth-form-group">
-        <label htmlFor="username" className="auth-label">
-          Username
-        </label>
-        <input
-          id="username"
-          type="text"
-          className="auth-input"
-          value={username}
-          onChange={(e) => setUsername(e.target.value)}
-          placeholder="Enter your username"
-          autoComplete="username"
-          disabled={isLoading}
-        />
-      </div>
+      <Input
+        label="Username"
+        id="username"
+        type="text"
+        value={username}
+        onChange={(e) => setUsername(e.target.value)}
+        placeholder="Enter your username"
+        autoComplete="username"
+        disabled={isLoading}
+        fullWidth
+      />
 
-      <div className="auth-form-group">
-        <label htmlFor="password" className="auth-label">
-          Password
-        </label>
-        <input
-          id="password"
-          type="password"
-          className="auth-input"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          placeholder="Enter your password"
-          autoComplete="current-password"
-          disabled={isLoading}
-        />
-      </div>
+      <Input
+        label="Password"
+        id="password"
+        type="password"
+        value={password}
+        onChange={(e) => setPassword(e.target.value)}
+        placeholder="Enter your password"
+        autoComplete="current-password"
+        disabled={isLoading}
+        fullWidth
+      />
 
-      <button type="submit" className="auth-button" disabled={isLoading}>
-        {isLoading ? 'Signing in...' : 'Sign In'}
-      </button>
+      <Button type="submit" isLoading={isLoading} fullWidth>
+        Sign In
+      </Button>
 
       <p className="auth-footer">
         Don't have an account?{' '}

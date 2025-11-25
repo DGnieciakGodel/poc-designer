@@ -1,4 +1,5 @@
 import { Link } from '@tanstack/react-router'
+import { Button } from '../../../../components/Button/Button'
 import './EmptyState.css'
 
 interface EmptyStateProps {
@@ -26,8 +27,10 @@ export function EmptyState({ isSearchResult = false, searchTerm = '' }: EmptySta
       <p className="empty-description">
         Get started by creating your first Proof of Concept design.
       </p>
-      <Link to="/pocs/new" className="empty-action">
-        ✨ Create Your First PoC
+      <Link to="/pocs/new">
+        <Button variant="primary" size="large">
+          ✨ Create Your First PoC
+        </Button>
       </Link>
     </div>
   )

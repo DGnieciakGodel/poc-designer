@@ -34,7 +34,11 @@ axiosClient.interceptors.request.use(
 axiosClient.interceptors.response.use(
   response => response,
   error => {
-    if (error.response?.status === 401) {
+    // Only redirect on 401 if we're not already on the login page
+    // and if the user has a token (i.e., they were authenticated but token expired)
+    if (error.response?.status === 401 && 
+        localStorage.getItem('token') && 
+        !window.location.pathname.includes('/login')) {
       // Unauthorized - clear token and redirect to login
       localStorage.removeItem('token')
       window.location.href = '/login'

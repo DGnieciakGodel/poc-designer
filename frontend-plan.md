@@ -224,34 +224,87 @@ Update `src/api/axiosClient.ts`:
 ### 4.1 Common Components
 Create reusable components in `src/components/`:
 
-- [ ] **Button.tsx** (primary, secondary, danger variants)
-- [ ] **Input.tsx** (text input with error state, label, helper text)
-- [ ] **Textarea.tsx** (for descriptions)
-- [ ] **Modal.tsx** (confirmation dialogs, forms)
-- [ ] **Toast/Notification.tsx** (success, error, warning, info)
-- [ ] **Loading.tsx** (spinner, skeleton loaders)
-- [ ] **Card.tsx** (reusable card component)
-- [ ] **Badge.tsx** (status indicators)
-- [ ] **Pagination.tsx** (page controls)
-- [ ] **SearchInput.tsx** (with debounce)
+- [x] **Button.tsx** (`src/components/Button/Button.tsx`)
+  - Variants: primary, secondary, danger, ghost
+  - Sizes: small, medium, large
+  - Loading state with spinner animation
+  - Full-width option
+  - Accessible with focus states
+
+- [x] **Input.tsx** (`src/components/Input/Input.tsx`)
+  - Text input with error state, label, helper text
+  - Full-width option
+  - Accessible with ARIA attributes
+  - Focus and error states
+
+- [x] **Textarea.tsx** (`src/components/Textarea/Textarea.tsx`)
+  - Multi-line text input for descriptions
+  - Similar props to Input component
+  - Resizable with min-height
+
+- [x] **Modal.tsx** (`src/components/Modal/Modal.tsx`)
+  - Confirmation dialogs and forms
+  - Backdrop with click-to-close
+  - Escape key support
+  - Sizes: small, medium, large
+  - Prevents body scroll when open
+
+- [x] **Loading.tsx** (`src/components/Loading/Loading.tsx`)
+  - Spinner variant with sizes (small, medium, large)
+  - Skeleton loader variant
+  - Full-screen option
+  - Optional loading text
+
+- [x] **Card.tsx** (`src/components/Card/Card.tsx`)
+  - Reusable card component
+  - Padding options: none, small, medium, large
+  - Hoverable and clickable variants
+
+- [x] **Badge.tsx** (`src/components/Badge/Badge.tsx`)
+  - Status indicators
+  - Variants: default, success, warning, danger, info
+
+- [x] **Component Index** (`src/components/index.ts`)
+  - Centralized exports for easy imports
 
 ### 4.2 Toast Notification System
-Create `src/contexts/ToastContext.tsx`:
 
-- [ ] **Add sonner package**
-  - Set-up toast container
-  - Use for alerts and handlig errors
-  - Indicate loading
+- [x] **Sonner Integration**
+  - Installed sonner package
+  - Added `<Toaster>` to root layout
+  - Position: bottom-right
+  - Rich colors and close button enabled
+  - Toast notifications integrated throughout:
+    - Login/Register success and error
+    - PoC duplicate/delete operations
+    - Logout confirmation
 
-### 4.3 Loading & Error States
+### 4.3 Page Refactoring
+
+- [x] **Refactored Pages to Use New Components**
+  - LoginForm: Uses Input and Button components
+  - RegisterForm: Uses Input and Button components with inline errors
+  - PoCsListPage: Uses Button, Loading, Modal components
+  - PoCDetailPage: Uses Button, Loading, Modal components
+  - EmptyState: Uses Button component
+  - Sidebar: Uses Button component for logout
+
+### 4.4 CSS Cleanup
+
+- [x] **Removed Unused Styles**
+  - Cleaned up old button, input, and loading styles from all pages
+  - Removed duplicate styling after component implementation
+  - Kept only structural and layout styles
+
+### 4.5 Loading & Error States
 - [ ] **Error Boundary Component** (`src/components/ErrorBoundary.tsx`)
   - Catch React errors
   - Display error message
 
-- [ ] **Loading States**
-  - Page-level loading skeleton
+- [x] **Loading States**
+  - Page-level loading with Loading component
   - Component-level spinners
-  - Avoid layout shift (fixed dimensions)
+  - Toast loading states for async operations
 
 ---
 
@@ -365,15 +418,14 @@ Create `src/utils/routeGuards.ts`:
 ### 6.3 Navigation
 `src/components/Sidebar/Sidebar.tsx`:
 
-- [x] **Sidebar Navigation** (Partially Complete)
+- [x] **Sidebar Navigation**
   - App title/branding: "PoC Designer"
   - Nav links:
     - [x] Home (to: "/")
-    - [x] About (to: "/about")
-    - [ ] PoCs List (to: "/pocs")
-    - [ ] Create PoC button
+    - [x] My PoCs (to: "/pocs")
   - [x] User info display (username when authenticated)
-  - [x] Logout button with navigation to login
+  - [x] Logout button with toast notification
+  - [x] Conditional display (hidden on auth pages)
   - [ ] User menu dropdown
   - [ ] Responsive hamburger menu for mobile
 

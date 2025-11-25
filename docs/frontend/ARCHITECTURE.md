@@ -4,10 +4,12 @@
 
 This frontend is built using **React 19** with **TypeScript**, **Vite** as the build tool, and **TanStack Router** for file-based routing. The application follows modern React best practices with a component-based architecture, Context API for state management, and a modular CSS approach.
 
-**Current Status**: Phase 1 & 2 Complete
+**Current Status**: Phase 1, 2, 3 & 4 Complete
 - ✅ Authentication system with JWT token management
 - ✅ PoC Management (list, detail, search, pagination)
-- ⏳ Puck Editor integration (Phase 3)
+- ✅ API layer
+- ✅ Common UI Components & Toast Notifications
+- ⏳ Puck Editor integration
 
 ## Technology Stack
 
@@ -16,6 +18,7 @@ This frontend is built using **React 19** with **TypeScript**, **Vite** as the b
 - **Vite 7**: Fast build tool with HMR and auto code-splitting
 - **TanStack Router 1.x**: Type-safe file-based routing
 - **Axios 1.13**: HTTP client for API communication
+- **Sonner**: Toast notification library
 - **ESLint 9**: Code linting with TypeScript and React rules
 - **CSS Modules**: Scoped styling with modular CSS files
 
@@ -34,9 +37,31 @@ frontend/
 │   │   │   └── AuthLayout.css
 │   │   ├── ProtectedRoute/     # Route guard component
 │   │   │   └── ProtectedRoute.tsx
-│   │   └── Sidebar/            # Application sidebar navigation
-│   │       ├── Sidebar.tsx
-│   │       └── Sidebar.css
+│   │   ├── Sidebar/            # Application sidebar navigation
+│   │   │   ├── Sidebar.tsx
+│   │   │   └── Sidebar.css
+│   │   ├── Button/             # Reusable button component (Phase 4)
+│   │   │   ├── Button.tsx
+│   │   │   └── Button.css
+│   │   ├── Input/              # Reusable input component (Phase 4)
+│   │   │   ├── Input.tsx
+│   │   │   └── Input.css
+│   │   ├── Textarea/           # Reusable textarea component (Phase 4)
+│   │   │   ├── Textarea.tsx
+│   │   │   └── Textarea.css
+│   │   ├── Modal/              # Modal/dialog component (Phase 4)
+│   │   │   ├── Modal.tsx
+│   │   │   └── Modal.css
+│   │   ├── Loading/            # Loading spinner/skeleton (Phase 4)
+│   │   │   ├── Loading.tsx
+│   │   │   └── Loading.css
+│   │   ├── Card/               # Card container component (Phase 4)
+│   │   │   ├── Card.tsx
+│   │   │   └── Card.css
+│   │   ├── Badge/              # Status badge component (Phase 4)
+│   │   │   ├── Badge.tsx
+│   │   │   └── Badge.css
+│   │   └── index.ts            # Component exports (Phase 4)
 │   ├── contexts/               # React Context providers
 │   │   └── AuthContext.tsx     # Authentication state management
 │   ├── pages/                  # Page components (route-level components)
@@ -130,7 +155,8 @@ const { user, isAuthenticated, login, logout } = useAuth()
 - Adds `Authorization: Bearer <token>` header
 
 **Response Interceptor:**
-- Handles 401 Unauthorized errors
+- Handles 401 Unauthorized errors intelligently
+- Only redirects on expired tokens (not failed login attempts)
 - Clears token and redirects to login on auth failure
 - Centralizes error handling
 
@@ -186,6 +212,7 @@ if (!isAuthenticated) {
     <main className="main-content">
       <Outlet />
     </main>
+    <Toaster position="bottom-right" richColors closeButton />
   </div>
 </AuthProvider>
 ```
@@ -532,6 +559,110 @@ export const pocService = {
 - Skip navigation links
 - Color contrast compliance (WCAG 2.1 AA)
 
+## Phase 4 Implementation (✅ Complete)
+
+### Common UI Components
+Built reusable component library for consistent design:
+
+**Button Component** (`src/components/Button/`):
+- Variants: primary, secondary, danger, ghost
+- Sizes: small, medium, large
+- Loading state with spinner animation
+- Full-width option
+- Accessible with focus states and ARIA attributes
+
+**Input Component** (`src/components/Input/`):
+- Label, error message, and helper text support
+- Full-width option
+- Accessible with ARIA attributes
+- Focus and error states
+- Box-sizing fix for consistent widths
+
+**Textarea Component** (`src/components/Textarea/`):
+- Similar API to Input component
+- Resizable with min-height
+- Multi-line text input support
+
+**Modal Component** (`src/components/Modal/`):
+- Backdrop with click-to-close
+- Escape key support
+- Sizes: small, medium, large
+- Header with optional close button
+- Prevents body scroll when open
+- Smooth animations (fadeIn, slideUp)
+
+**Loading Component** (`src/components/Loading/`):
+- Spinner variant (small, medium, large sizes)
+- Skeleton loader variant
+- Full-screen option
+- Optional loading text
+
+**Card Component** (`src/components/Card/`):
+- Padding options: none, small, medium, large
+- Hoverable state with transform animation
+- Clickable variant (renders as button)
+
+**Badge Component** (`src/components/Badge/`):
+- Variants: default, success, warning, danger, info
+- Pill-shaped design
+- Consistent typography
+
+### Toast Notification System
+**Sonner Integration:**
+- Installed and configured in root layout
+- Position: bottom-right
+- Rich colors enabled
+- Close button on all toasts
+- Used throughout application:
+  - Login/Register success and error notifications
+  - PoC duplicate/delete operation feedback
+  - Loading states for async operations
+  - Logout confirmation
+
+### Page Refactoring
+Refactored existing pages to use new components:
+
+**LoginForm & RegisterForm:**
+- Replaced native inputs with Input component
+- Replaced native buttons with Button component
+- Added toast notifications for all user actions
+- Improved error display with inline validation
+
+**PoCsListPage:**
+- Uses Button component for actions
+- Uses Loading component for loading states
+- Uses Modal component for delete confirmations
+- Toast notifications for duplicate/delete operations
+
+**PoCDetailPage:**
+- Uses Button component for all actions
+- Uses Loading component for async operations
+- Uses Modal component for delete confirmation
+- Toast notifications with loading/success/error states
+
+**EmptyState:**
+- Uses Button component for CTAs
+
+**Sidebar:**
+- Uses Button component for logout
+- Toast notification on logout
+
+### CSS Cleanup
+Removed all unused styles from previous implementation:
+- Old button styles (`.auth-button`, `.create-btn`, `.action-button`, etc.)
+- Old input styles (`.auth-input`, form field styles)
+- Old loading styles (`.spinner`, `.loading-state`)
+- Old error/retry button styles
+- Kept only structural and layout styles
+
+### Component Export Pattern
+Created centralized export file (`src/components/index.ts`):
+```typescript
+export { Button } from './Button/Button'
+export type { ButtonProps, ButtonVariant, ButtonSize } from './Button/Button'
+// ... all other components
+```
+
 ## Phase 2 Implementation (✅ Complete)
 
 ### PoC Management Features
@@ -567,7 +698,7 @@ All backend endpoints integrated:
 - `GET /api/pocs/search?q=...` - Search with pagination
 - `POST /api/pocs/{id}/duplicate` - Duplicate with optional title
 
-## Next Steps (Phase 3: Puck Editor)
+## Next Steps (Phase 5: Puck Editor)
 
 ### Editor Implementation
 - Install `@measured/puck` package
@@ -579,14 +710,6 @@ All backend endpoints integrated:
 - Replace PoCPreview placeholder with Puck Render
 - Add before-unload protection for unsaved changes
 - Implement draft recovery from localStorage
-
-### UI Component Library
-- Button component (primary, secondary, danger variants)
-- Input component (with error states)
-- Modal component
-- Toast/notification system
-- Loading states and skeletons
-- Pagination component
 
 ### State Management Enhancements
 - Consider Zustand or Redux Toolkit for complex state (if needed)

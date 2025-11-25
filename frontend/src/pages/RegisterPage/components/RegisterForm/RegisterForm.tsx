@@ -1,7 +1,10 @@
 import { useState } from 'react'
 import type { FormEvent } from 'react'
 import { Link, useNavigate } from '@tanstack/react-router'
+import { toast } from 'sonner'
 import { useAuth } from '../../../../contexts/AuthContext'
+import { Input } from '../../../../components/Input/Input'
+import { Button } from '../../../../components/Button/Button'
 import '../../../LoginPage/components/LoginForm/LoginForm.css'
 
 /**
@@ -68,6 +71,9 @@ export function RegisterForm() {
 
     try {
       await register({ username, email, password, confirmPassword })
+      toast.success('Account created!', {
+        description: 'Welcome to PoC Designer. You are now signed in.',
+      })
       // Navigate to home on success (auto-login happens in register)
       navigate({ to: '/' })
     } catch (err: any) {
@@ -83,8 +89,14 @@ export function RegisterForm() {
           mappedErrors[lowerKey] = serverErrors[key][0]
         })
         setErrors(mappedErrors)
+        toast.error('Registration failed', {
+          description: 'Please check the form for errors.',
+        })
       } else {
         setErrors({ general: errorDetail })
+        toast.error('Registration failed', {
+          description: errorDetail,
+        })
       }
       console.error('Registration error:', err)
     } finally {
@@ -102,77 +114,61 @@ export function RegisterForm() {
         </div>
       )}
 
-      <div className="auth-form-group">
-        <label htmlFor="username" className="auth-label">
-          Username
-        </label>
-        <input
-          id="username"
-          type="text"
-          className={`auth-input ${errors.username ? 'auth-input-error' : ''}`}
-          value={username}
-          onChange={(e) => setUsername(e.target.value)}
-          placeholder="Choose a username"
-          autoComplete="username"
-          disabled={isLoading}
-        />
-        {errors.username && <span className="auth-error-text">{errors.username}</span>}
-      </div>
+      <Input
+        label="Username"
+        id="username"
+        type="text"
+        value={username}
+        onChange={(e) => setUsername(e.target.value)}
+        placeholder="Choose a username"
+        autoComplete="username"
+        disabled={isLoading}
+        error={errors.username}
+        fullWidth
+      />
 
-      <div className="auth-form-group">
-        <label htmlFor="email" className="auth-label">
-          Email
-        </label>
-        <input
-          id="email"
-          type="email"
-          className={`auth-input ${errors.email ? 'auth-input-error' : ''}`}
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          placeholder="Enter your email"
-          autoComplete="email"
-          disabled={isLoading}
-        />
-        {errors.email && <span className="auth-error-text">{errors.email}</span>}
-      </div>
+      <Input
+        label="Email"
+        id="email"
+        type="email"
+        value={email}
+        onChange={(e) => setEmail(e.target.value)}
+        placeholder="Enter your email"
+        autoComplete="email"
+        disabled={isLoading}
+        error={errors.email}
+        fullWidth
+      />
 
-      <div className="auth-form-group">
-        <label htmlFor="password" className="auth-label">
-          Password
-        </label>
-        <input
-          id="password"
-          type="password"
-          className={`auth-input ${errors.password ? 'auth-input-error' : ''}`}
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          placeholder="Create a password"
-          autoComplete="new-password"
-          disabled={isLoading}
-        />
-        {errors.password && <span className="auth-error-text">{errors.password}</span>}
-      </div>
+      <Input
+        label="Password"
+        id="password"
+        type="password"
+        value={password}
+        onChange={(e) => setPassword(e.target.value)}
+        placeholder="Create a password"
+        autoComplete="new-password"
+        disabled={isLoading}
+        error={errors.password}
+        fullWidth
+      />
 
-      <div className="auth-form-group">
-        <label htmlFor="confirmPassword" className="auth-label">
-          Confirm Password
-        </label>
-        <input
-          id="confirmPassword"
-          type="password"
-          className={`auth-input ${errors.confirmPassword ? 'auth-input-error' : ''}`}
-          value={confirmPassword}
-          onChange={(e) => setConfirmPassword(e.target.value)}
-          placeholder="Confirm your password"
-          autoComplete="new-password"
-          disabled={isLoading}
-        />
-        {errors.confirmPassword && <span className="auth-error-text">{errors.confirmPassword}</span>}
-      </div>
+      <Input
+        label="Confirm Password"
+        id="confirmPassword"
+        type="password"
+        value={confirmPassword}
+        onChange={(e) => setConfirmPassword(e.target.value)}
+        placeholder="Confirm your password"
+        autoComplete="new-password"
+        disabled={isLoading}
+        error={errors.confirmPassword}
+        fullWidth
+      />
 
-      <button type="submit" className="auth-button" disabled={isLoading}>
-        {isLoading ? 'Creating account...' : 'Create Account'}
-      </button>
+      <Button type="submit" isLoading={isLoading} fullWidth>
+        Create Account
+      </Button>
 
       <p className="auth-footer">
         Already have an account?{' '}

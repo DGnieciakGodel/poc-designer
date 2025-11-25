@@ -1,7 +1,11 @@
 import { useState, useEffect } from 'react'
 import { Link, useNavigate } from '@tanstack/react-router'
+import { toast } from 'sonner'
 import { pocService } from '../../api/pocService'
 import type { PoCDetail } from '../../api/pocService'
+import { Button } from '../../components/Button/Button'
+import { Loading } from '../../components/Loading/Loading'
+import { Modal } from '../../components/Modal/Modal'
 import { PoCPreview } from './components/PoCPreview/PoCPreview'
 import './PoCDetailPage.css'
 
@@ -14,6 +18,7 @@ export function PoCDetailPage({ pocId }: PoCDetailPageProps) {
   const [poc, setPoC] = useState<PoCDetail | null>(null)
   const [isLoading, setIsLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
+  const [deleteModalOpen, setDeleteModalOpen] = useState(false)
 
   const fetchPoC = async () => {
     setIsLoading(true)
@@ -40,32 +45,46 @@ export function PoCDetailPage({ pocId }: PoCDetailPageProps) {
   }
 
   const handleDuplicate = async () => {
+    const duplicateToast = toast.loading('Duplicating PoC...')
     try {
       const duplicated = await pocService.duplicatePoC(pocId)
+      toast.success('PoC duplicated!', {
+        id: duplicateToast,
+        description: `"${duplicated.title}" has been created.`,
+      })
       navigate({ to: `/pocs/${duplicated.id}/view` })
     } catch (err: any) {
       const errorMessage =
         err.response?.data?.detail || 'Failed to duplicate PoC. Please try again.'
-      alert(errorMessage)
+      toast.error('Duplication failed', {
+        id: duplicateToast,
+        description: errorMessage,
+      })
     }
   }
 
-  const handleDelete = async () => {
-    const confirmed = window.confirm(
-      'Are you sure you want to delete this PoC? This action cannot be undone.'
-    )
+  const handleDeleteClick = () => {
+    setDeleteModalOpen(true)
+  }
 
-    if (!confirmed) {
-      return
-    }
-
+  const handleDeleteConfirm = async () => {
+    const deleteToast = toast.loading('Deleting PoC...')
     try {
       await pocService.deletePoC(pocId)
+      toast.success('PoC deleted', {
+        id: deleteToast,
+        description: 'The PoC has been permanently removed.',
+      })
       navigate({ to: '/pocs' })
     } catch (err: any) {
       const errorMessage =
         err.response?.data?.detail || 'Failed to delete PoC. Please try again.'
-      alert(errorMessage)
+      toast.error('Deletion failed', {
+        id: deleteToast,
+        description: errorMessage,
+      })
+    } finally {
+      setDeleteModalOpen(false)
     }
   }
 
@@ -89,10 +108,7 @@ export function PoCDetailPage({ pocId }: PoCDetailPageProps) {
   if (isLoading) {
     return (
       <div className="poc-detail-page">
-        <div className="loading-state">
-          <div className="spinner"></div>
-          <p>Loading PoC...</p>
-        </div>
+        <Loading size="large" text="Loading PoC..." />
       </div>
     )
   }
@@ -102,9 +118,7 @@ export function PoCDetailPage({ pocId }: PoCDetailPageProps) {
       <div className="poc-detail-page">
         <div className="error-state">
           <p>{error}</p>
-          <button className="retry-btn" onClick={fetchPoC}>
-            Retry
-          </button>
+          <Button onClick={fetchPoC}>Retry</Button>
         </div>
       </div>
     )
@@ -133,15 +147,15 @@ export function PoCDetailPage({ pocId }: PoCDetailPageProps) {
         <div className="detail-title-section">
           <h1 className="detail-title">{poc.title}</h1>
           <div className="detail-actions">
-            <button className="action-button primary" onClick={handleEdit}>
+            <Button variant="primary" onClick={handleEdit}>
               ✏️ Edit
-            </button>
-            <button className="action-button" onClick={handleDuplicate}>
+            </Button>
+            <Button variant="secondary" onClick={handleDuplicate}>
               📋 Duplicate
-            </button>
-            <button className="action-button danger" onClick={handleDelete}>
+            </Button>
+            <Button variant="danger" onClick={handleDeleteClick}>
               🗑️ Delete
-            </button>
+            </Button>
           </div>
         </div>
 
@@ -170,6 +184,25 @@ export function PoCDetailPage({ pocId }: PoCDetailPageProps) {
       <div className="preview-section">
         <PoCPreview content={poc.content} />
       </div>
+
+      <Modal
+        isOpen={deleteModalOpen}
+        onClose={() => setDeleteModalOpen(false)}
+        title="Delete PoC"
+        size="small"
+      >
+        <div style={{ marginBottom: '1.5rem' }}>
+          <p>Are you sure you want to delete this PoC? This action cannot be undone.</p>
+        </div>
+        <div style={{ display: 'flex', gap: '0.75rem', justifyContent: 'flex-end' }}>
+          <Button variant="secondary" onClick={() => setDeleteModalOpen(false)}>
+            Cancel
+          </Button>
+          <Button variant="danger" onClick={handleDeleteConfirm}>
+            Delete
+          </Button>
+        </div>
+      </Modal>
     </div>
   )
 }
