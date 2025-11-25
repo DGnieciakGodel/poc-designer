@@ -107,9 +107,9 @@ builder.Services.AddSwaggerGen(options =>
 {
     options.SwaggerDoc("v1", new Microsoft.OpenApi.Models.OpenApiInfo
     {
-        Title = "Attendance Report API",
+        Title = "PoC Designer API",
         Version = "v1",
-        Description = "API for attendance reporting system"
+        Description = "API for PoC Designer - A visual page builder powered by Puck"
     });
 
     // Add JWT authentication to Swagger
@@ -163,7 +163,7 @@ if (app.Environment.IsDevelopment())
     app.UseSwagger();
     app.UseSwaggerUI(options =>
     {
-        options.SwaggerEndpoint("/swagger/v1/swagger.json", "Attendance Report API v1");
+        options.SwaggerEndpoint("/swagger/v1/swagger.json", "PoC Designer API v1");
     });
 }
 
